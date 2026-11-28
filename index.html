@@ -99,7 +99,7 @@
         <div class="tag">Investir · Gagner · Retirer</div>
       </div>
       <div class="header-actions">
-        <a id="joinMachineBtn" href="https://t.me/+Kq0gilw50lhlNGM0" target="_blank" rel="noopener"
+        <a id="joinMachineBtn" href="https://t.me/+zj1eIgBdTZplMDJk" target="_blank" rel="noopener"
            class="primary header-telegram" style="display:inline-flex;text-decoration:none;padding:8px 14px;font-size:12px;border-radius:999px;white-space:nowrap">
           ✦ Rejoindre le groupe VIP
         </a>
@@ -378,13 +378,14 @@
         <div class="tcard"><div class="ico">✅</div><strong>Règle stricte</strong><span>Dépôt validé + plan VIP actif obligatoires</span></div>
       </div>
 
-      <div class="deposit-cta-card" style="margin-bottom:18px">
+      <div id="transferModal" class="transfer-modal" onclick="if(event.target===this)closeTransfer()">
         <form id="transferForm" class="form">
+          <button type="button" onclick="closeTransfer()" aria-label="Fermer" style="float:right;min-height:36px;padding:4px 12px">✕</button>
           <h3 style="margin-bottom:6px;font-size:22px">🔄 Transférer mes gains vers mon dépôt</h3>
           <p class="small" style="margin-bottom:12px;font-size:16px;line-height:1.5">Sans frais. Cet argent passe de votre solde de retrait à votre solde de dépôt, pour investir ou jouer. Votre demande est envoyée à l’administrateur : le montant est réservé, puis ajouté à votre dépôt dès validation.</p>
           <p style="font-size:18px;font-weight:800;margin:6px 0 12px">Transférable maintenant : <span id="trfAvail">0 XOF</span></p>
           <label style="font-size:17px">Montant à transférer (XOF)
-            <input type="number" id="transferAmount" min="200" step="100" required placeholder="Ex. 2000" style="font-size:20px">
+            <input type="number" id="transferAmount" min="1" step="1" required placeholder="Ex. 2000" style="font-size:20px">
           </label>
           <button class="primary" type="submit" id="transferBtn" style="width:100%;margin-top:8px;font-size:18px;padding:14px">Transférer vers mon dépôt</button>
         </form>
@@ -445,6 +446,7 @@
         <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px">
           <input id="myRefLink" readonly style="flex:1;min-width:180px;background:#0f0707;border:1px solid var(--line);color:var(--text);padding:10px 12px;border-radius:10px;font-size:12px">
           <button class="primary" type="button" id="copyRefLink" style="padding:8px 14px;min-height:36px;font-size:12px">Copier le lien</button>
+          <button class="secondary" type="button" id="shareRefLink" style="padding:8px 14px;min-height:36px;font-size:12px">Partager</button>
         </div>
         <p class="small" style="margin-top:14px">Commissions d’invitation : <b>30 %</b> niveau 1 · <b>3 %</b> niveau 2 · <b>2 %</b> niveau 3, sur l’investissement des filleuls.</p>
       </div>
@@ -468,6 +470,7 @@
           <button class="secondary" onclick="showPage('withdraw')">↗ Retrait</button>
         </div>
       </div>
+      <label id="installRow" class="install-row"><input type="checkbox" id="vintoInstallCheck"><span>📲 Installer l’application</span></label>
       <div class="wallet-card">
         <h3>📱 Portefeuille de retrait</h3>
         <p class="muted" id="walletSummary">Aucun portefeuille enregistré.</p>
@@ -566,7 +569,7 @@
         </div>
         <div class="faq-item" data-cat="parrain">
           <button type="button" class="faq-q">Comment fonctionne le parrainage ?</button>
-          <div class="faq-a">Chaque membre dispose d’un code unique et d’un lien personnel (https://vimpto-cyber.github.io/Vimpto/?ref=VOTRE_CODE). Quand un filleul ouvre ce lien, le formulaire d’inscription affiche automatiquement votre code et votre numéro de téléphone (parrain). Commissions : 30 % (N1), 3 % (N2), 2 % (N3) sur les investissements de votre équipe.</div>
+          <div class="faq-a">Chaque membre dispose d’un code unique et d’un lien personnel (votre lien personnel ?ref=VOTRE_CODE). Quand un filleul ouvre ce lien, le formulaire d’inscription affiche automatiquement votre code et votre numéro de téléphone (parrain). Commissions : 30 % (N1), 3 % (N2), 2 % (N3) sur les investissements de votre équipe.</div>
         </div>
         <div class="faq-item" data-cat="parrain">
           <button type="button" class="faq-q">Où voir mes filleuls et mon code ?</button>
@@ -887,8 +890,8 @@
       </div>
       <div class="card" style="padding:18px;margin-top:14px">
         <h3>Joueurs et résultats récents</h3>
-        <p class="small">Les événements réels apparaîtront ici après activation des fonctions serveur et du flux LIVE.</p>
-        <div id="vintoLiveFeed"><div class="empty">Flux LIVE en attente de configuration serveur.</div></div>
+        <p class="small">Les parties de tous les joueurs, gagnées ou perdues, en direct.</p>
+        <div id="vintoLiveFeed"><div class="empty">Chargement…</div></div>
       </div>
     </section>
 
@@ -1052,13 +1055,13 @@
       Votre aventure Vinto commence ici. Découvrez votre espace personnel, consultez vos opérations et restez informé des actualités de la communauté.
       Rejoignez mon groupe Telegram pour échanger avec les membres et recevoir les informations importantes. Prenez le temps de lire les conditions et les risques avant toute opération.
     </p>
-    <a href="https://t.me/Bostapi" target="_blank" rel="noopener"
+    <a href="https://t.me/+zj1eIgBdTZplMDJk" target="_blank" rel="noopener"
        class="primary" style="display:block;text-decoration:none;text-align:center;margin-bottom:10px;padding:10px 16px;font-size:14px">
       ✦ Rejoindre le groupe VIP
     </a>
     <button class="primary" type="button" id="welcomeOkBtn"
       style="background:linear-gradient(100deg,#e34b5b,#b72d40);width:100%;margin-top:4px;padding:10px 16px;font-size:14px;min-height:38px"
-      onclick="document.getElementById('welcomeModal').style.display='none'">
+      onclick="document.getElementById('welcomeModal').style.display='none';window.vintoAfterWelcome&&window.vintoAfterWelcome()">
       OK
     </button>
 
@@ -1188,7 +1191,7 @@
           <small style="opacity:.75;display:block;margin-bottom:6px">Numéro de réception</small>
           <strong id="ciPayNumber" style="font-size:26px;letter-spacing:1.5px;color:#ffe9a8">—</strong>
           <small style="opacity:.75;display:block;margin:10px 0 5px">Nom du bénéficiaire</small>
-          <strong style="font-size:18px;color:#ffe9a8">Vinto</strong>
+          <strong style="font-size:18px;color:#ffe9a8">Vinto Investi</strong>
         </div>
         <button class="primary" type="button" onclick="copyForeignPayNumber()" style="width:100%;min-height:50px;font-size:15px;border-radius:14px;font-weight:800">📋 Copier le numéro</button>
       </div>
@@ -1240,7 +1243,7 @@ window.ADMIN_EMAIL = ADMIN_EMAIL;
 if (typeof window.adminMode === "undefined") window.adminMode = false;
 
 // Photos plans stylées (Wikimedia Commons — licences libres)
-const REF_SITE = "https://vimpto-cyber.github.io/Vimpto/";
+const REF_SITE = (location.origin + location.pathname.replace(/[^\/]*$/, ""));
 const PREMIUM_ROBOT_IMAGE = "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7";
 const ROBOT_IMGS = [
   "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
@@ -1472,15 +1475,13 @@ function withdrawableBalance(includeGame) {
 }
 /** Bouton « Vers mon dépôt » : ouvre la page Retrait et amène sur le formulaire de transfert. */
 function openTransfer() {
-  showPage("withdraw");
-  setTimeout(function () {
-    const f = document.getElementById("transferForm");
-    if (!f) return;
-    f.scrollIntoView({ behavior: "smooth", block: "center" });
-    const i = document.getElementById("transferAmount");
-    if (i) { try { i.focus({ preventScroll: true }); } catch (_) {} }
-  }, 250);
+  const m = document.getElementById("transferModal"); if (!m) return;
+  try { updateTransferAvail(); } catch (_) {}
+  m.style.display = "flex";
+  const i = document.getElementById("transferAmount"); if (i) setTimeout(function () { try { i.focus(); } catch (_) {} }, 150);
 }
+function closeTransfer() { const m = document.getElementById("transferModal"); if (m) m.style.display = "none"; }
+window.closeTransfer = closeTransfer;
 window.openTransfer = openTransfer;
 /** Page Équipe : affiche / masque la liste des filleuls. */
 function toggleReferralsPanel() {
@@ -1912,8 +1913,12 @@ function getPayNumberForMethod(method) {
   // Wave et MTN : même numéro
   return "0596180495";
 }
+function getPayNumberDisplay(method) {
+  const n = getPayNumberForMethod(method);
+  return String((window.pendingDeposit || (typeof pendingDeposit !== "undefined" ? pendingDeposit : {})).country || "CI").toUpperCase() === "CI" ? n : "+225" + n;
+}
 function copyForeignPayNumber() {
-  const number = getPayNumberForMethod(pendingDeposit?.method || document.getElementById("depositMethod")?.value);
+  const number = getPayNumberDisplay(pendingDeposit?.method || document.getElementById("depositMethod")?.value);
   if (navigator.clipboard?.writeText) {
     navigator.clipboard.writeText(number).then(
       () => toast("Numéro Vinto copié : " + number),
@@ -2000,7 +2005,7 @@ function goToPayment() {
   const methodLower = method.toLowerCase();
   const isWaveCI = isCI && methodLower.includes("wave");
   const isNumberCI = isCI && !isWaveCI;
-  const payNumber = getPayNumberForMethod(method);
+  const payNumber = getPayNumberDisplay(method);
   const label = document.getElementById("paymentAmountLabel");
   if (label) label.textContent = "Montant à payer : " + money(pendingDeposit.amount) + " • " + method;
   document.getElementById("ciPaymentActions")?.classList.toggle("hidden", !isCI);
@@ -2420,7 +2425,7 @@ document.getElementById("transferForm")?.addEventListener("submit", async e => {
   if (!current) return;
   if (current.status === "Suspendu" || current.status === "Banni") { toast("Compte suspendu. Contactez le support Vinto."); return; }
   const amount = Math.floor(Number(document.getElementById("transferAmount").value));
-  if (!Number.isFinite(amount) || amount < 200) { toast("Transfert minimum : 200 XOF."); return; }
+  if (!Number.isFinite(amount) || amount < 1) { toast("Entrez un montant valide."); return; }
   const avail = Math.floor(withdrawableBalance(false));
   if (amount > avail) { toast("Montant trop élevé. Transférable : " + money(Math.max(0, avail)) + "."); return; }
   if (!confirm("Demander le transfert de " + money(amount) + " de vos gains vers votre solde de dépôt ?\nL’administrateur doit le valider. Le montant est réservé en attendant. Sans frais.")) return;
@@ -2538,11 +2543,9 @@ function renderAll() {
   document.getElementById("myCode").textContent = current.code;
   const refLinkEl = document.getElementById("myRefLink");
   if (refLinkEl) {
-    const base = (typeof REF_SITE !== "undefined" ? REF_SITE : "https://vimpto-cyber.github.io/Vimpto/").replace(/\/?$/, "/");
+    const base = (location.origin + location.pathname.replace(/[^\/]*$/, ""));
     const code = current.code || "";
-    const tel = (current.phone || "").replace(/\s+/g, "");
     let link = base + "?ref=" + encodeURIComponent(code);
-    if (tel) link += "&tel=" + encodeURIComponent(tel);
     refLinkEl.value = link;
   }
   document.getElementById("accountEmail").textContent = current.email;
@@ -2565,7 +2568,7 @@ function renderAll() {
   const tx = [
     ...myDep.map(x => ({name:(x.source === "transfer" ? "Transfert gains → dépôt" : "Demande de dépôt"), amount:-x.amount, status:x.status, date:x.created})),
     ...myWith.map(x => ({name:"Retirer mes gains", amount:-x.amount, status:x.status, date:x.created})),
-    ...myInv.map(x => ({name:"Plan " + x.plan, amount:-x.price, status:x.status, date:x.created}))
+    ...myInv.map(x => { const st = x.status; const ev = (st === "Annulé" || st === "Supprimé") ? (x.cancelledAt || x.deletedAt || x.created) : x.created; return {name: st === "Annulé" ? "Votre investissement « " + x.plan + " » de " + money(x.price) + " a été annulé — montant remboursé sur votre solde de dépôt" : st === "Supprimé" ? "Votre investissement « " + x.plan + " » de " + money(x.price) + " a été supprimé par l’administrateur" : "Plan " + x.plan, amount:-x.price, status:st, date:ev}; })
   ].sort((a,b) => b.date-a.date);
   renderList("transactionHistory", tx.map(x => `<div class="transaction-row"><div><div class="tx-name">${escapeHtml(x.name)}</div><div class="tx-date">${new Date(x.date).toLocaleDateString("fr-FR")} • ${escapeHtml(x.status)}</div></div><div class="tx-negative">${money(x.amount)}</div></div>`), "Aucune transaction pour le moment.");
 
@@ -2610,7 +2613,7 @@ function renderAll() {
         <b>${escapeHtml(u.name || u.email || "Filleul")}</b>
         <div class="small">${escapeHtml(u.email || "")}</div>
         <div class="small">Code ${escapeHtml(u.code || "")} • ${COUNTRIES[u.country] || u.country || ""}${u.created ? " • " + new Date(u.created).toLocaleDateString("fr-FR") : ""}</div>
-        <div class="small" style="color:#c77dff;font-weight:700">${(() => { const cm = (window.__myCommissions || []).find(c => c.childUid === u.id); const rr = (window.__myReferrals || []).find(r => r.childUid === u.id); const inv = !!(cm || (rr && rr.hasInvestment) || u.hasInvestment); return "Investissement : " + (cm && cm.basePrice ? money(cm.basePrice) : (inv ? "a investi ✓" : "pas encore investi")) + "<br>" + (cm ? "Bonus reçu : " + money(cm.amount) + " ✓" : (inv ? "Bonus : en attente de validation par l’administrateur" : "Bonus : en attente du 1er investissement")); })()}</div>
+        <div class="small" style="color:#c77dff;font-weight:700">${(() => { const cm = (window.__myCommissions || []).find(c => c.childUid === u.id); const rr = (window.__myReferrals || []).find(r => r.childUid === u.id); const inv = !!(cm || (rr && rr.hasInvestment) || u.hasInvestment); return (inv ? "✅ " + ((cm && (cm.planName || cm.plan)) || "Plan") + " : a investi " + (cm && cm.basePrice ? money(cm.basePrice) : "") : "⏳ Investissement pas encore effectué") + "<br>" + (cm ? "Bonus reçu : " + money(cm.amount) + " ✓" : (inv ? "Bonus : en attente de validation par l’administrateur" : "Bonus : en attente du 1er investissement")); })()}</div>
       </div>
       <span class="badge">${u.status}</span>
     </div>
@@ -3133,30 +3136,25 @@ function banUser(uid) {
   toast("Compte banni.");
 }
 
-function adminCancelInvestment(invId) {
+async function adminCancelInvestment(invId) {
   const inv = state.investments.find(x => x.id === invId);
   if (!inv) return;
   if (!confirm("Annuler ? Le montant revient sur le solde dépôt du client.")) return;
-  inv.status = "Annulé";
-  inv.cancelledAt = Date.now();
-  save();
-  if (typeof window.fbUpdateInvestment === "function") {
-    try { window.fbUpdateInvestment(invId, { status: "Annulé", cancelledAt: inv.cancelledAt }); } catch (_) {}
-  }
-  renderAdmin();
-  toast("Investissement annulé — solde retourné.");
+  const f = { status: "Annulé", cancelledAt: Date.now(), refundAmount: Number(inv.price || 0), refunded: true, adminNote: "Investissement annulé par l’administrateur — montant remboursé" };
+  try { await window.fbAdminWrite("investments", String(invId), f, true); }
+  catch (e) { console.error(e); toast("Échec de l’annulation : " + (e.code || e.message || "erreur serveur")); return; }
+  Object.assign(inv, f); save(); renderAdmin(); renderAll();
+  toast("Investissement annulé — " + money(f.refundAmount) + " remboursés sur le solde dépôt.");
 }
 
-function adminDeleteInvestment(invId) {
+async function adminDeleteInvestment(invId) {
   const inv = state.investments.find(x => x.id === invId);
   if (!inv) return;
-  if (!confirm("Supprimer définitivement cet investissement ?")) return;
-  state.investments = state.investments.filter(x => x.id !== invId);
-  save();
-  if (typeof window.fbDeleteInvestment === "function") {
-    try { window.fbDeleteInvestment(invId); } catch (_) {}
-  }
-  renderAdmin();
+  if (!confirm("Supprimer définitivement cet investissement ? (le client le verra dans son historique)")) return;
+  const f = { status: "Supprimé", deletedAt: Date.now(), refundAmount: 0, adminNote: "Investissement supprimé par l’administrateur" };
+  try { await window.fbAdminWrite("investments", String(invId), f, true); }
+  catch (e) { console.error(e); toast("Échec de la suppression : " + (e.code || e.message || "erreur serveur")); return; }
+  Object.assign(inv, f); save(); renderAdmin(); renderAll();
   toast("Investissement supprimé.");
 }
 
@@ -4381,7 +4379,7 @@ window.transferGainsToDeposit = async function(amount, requestId) {
   const user = auth.currentUser;
   if (!user || !firebaseReady || adminMode) throw new Error("Session membre requise.");
   amount = Math.floor(Number(amount));
-  if (!Number.isFinite(amount) || amount < 200 || amount > 5000000) throw new Error("Montant invalide (minimum 200 XOF).");
+  if (!Number.isFinite(amount) || amount < 1 || amount > 5000000) throw new Error("Montant invalide.");
   let rid = String(requestId || "");
   if (!/^[A-Za-z0-9_-]{8,64}$/.test(rid)) rid = Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
   const depositId = "dep_tr_" + user.uid.slice(0, 6) + "_" + rid;
@@ -4534,81 +4532,78 @@ onAuthStateChanged(auth, async (user) => {
   const wizard = $("registerWizard");
   if (wizard) {
     const steps = [
-      {key:"regName", title:"Quel est ton nom complet ?", prompt:"Parfait. Comment dois-je t'appeler ?", type:"text", placeholder:"Ex. Aminata Koffi", autocomplete:"name"},
-      {key:"regCountry", title:"Dans quel pays résides-tu ?", prompt:"Merci ! Choisis ton pays de résidence.", type:"select"},
-      {key:"regPhone", title:"Quel est ton numéro Mobile Money ?", prompt:"Entre ton numéro avec lequel tu utilises Mobile Money.", type:"tel", placeholder:"Ex. 07 00 00 00 00", autocomplete:"tel"},
-      {key:"regEmail", title:"Quelle est ton adresse e-mail ?", prompt:"Indique une adresse e-mail valide pour sécuriser ton compte.", type:"email", placeholder:"exemple@gmail.com", autocomplete:"email"},
-      {key:"regPass", title:"Choisis un mot de passe", prompt:"Crée un mot de passe d'au moins 6 caractères.", type:"password", placeholder:"6 caractères minimum", autocomplete:"new-password"},
-      {key:"regRef", title:"As-tu un code d'invitation ?", prompt:"Tu peux saisir le code de ton parrain ou passer cette étape.", type:"text", placeholder:"Code invitation (facultatif)", optional:true}
+      {key:"regPhone", title:"Ton numéro Mobile Money", prompt:"Entre le numéro que tu utilises pour Mobile Money.", type:"phone"},
+      {key:"regEmail", title:"Ton adresse e-mail", prompt:"Indique ton e-mail.", type:"email", placeholder:"exemple@gmail.com", autocomplete:"email"},
+      {key:"regPass", title:"Choisis un mot de passe", prompt:"6 caractères minimum.", type:"password", placeholder:"6 caractères minimum", autocomplete:"new-password", last:true}
     ];
     let stepIndex = 0;
-    const chat = $("wizardChat");
-    const control = $("wizardControl");
-    const question = $("wizardQuestion");
-    const next = $("wizardNext");
-    const skip = $("wizardSkip");
+    const chat = $("wizardChat"), control = $("wizardControl"), question = $("wizardQuestion"), next = $("wizardNext"), skip = $("wizardSkip");
+    skip.style.display = "none";
     function addBubble(text, who){
       const node=document.createElement("div"); node.className="auth-bubble "+who; node.textContent=text;
       chat.appendChild(node); chat.scrollTop=chat.scrollHeight;
     }
     function renderStep(){
-      const step=steps[stepIndex], original=$(step.key);
+      const step=steps[stepIndex];
       $("wizardStepLabel").textContent="ÉTAPE "+(stepIndex+1)+" / "+steps.length;
       $("wizardProgress").style.width=((stepIndex+1)/steps.length*100)+"%";
       question.textContent=step.title;
       control.innerHTML="";
-      let field;
-      if(step.type==="select"){
-        field=document.createElement("select");
-        field.className="game-input";
-        Array.from(original.options).forEach(o=>{const n=document.createElement("option");n.value=o.value;n.textContent=o.textContent;field.appendChild(n);});
-        field.value=original.value || "CI";
-      } else {
-        field=document.createElement("input");
-        field.type=step.type; field.placeholder=step.placeholder || ""; field.autocomplete=step.autocomplete || "off";
-        field.value=original.value || "";
-        if(step.key==="regPass") field.minLength=6;
+      if(step.type==="phone"){
+        const sel=document.createElement("select"); sel.className="game-input"; sel.id="wizardCountry"; sel.style.marginBottom="8px";
+        Array.from($("regCountry").options).forEach(o=>{const n=document.createElement("option");n.value=o.value;n.textContent=o.textContent;sel.appendChild(n);});
+        sel.value=$("regCountry").value||"CI"; control.appendChild(sel);
       }
-      field.id="wizardValue"; field.setAttribute("aria-label",step.title);
-      control.appendChild(field);
-      next.textContent=stepIndex===steps.length-1?"Créer mon compte":"Continuer";
-      skip.style.display=step.optional?"block":"none";
+      const field=document.createElement("input");
+      field.type=step.type==="phone"?"tel":step.type; field.placeholder=step.placeholder||"Ex. 07 00 00 00 00";
+      field.autocomplete=step.autocomplete||"tel"; field.value=$(step.key).value||""; field.id="wizardValue";
+      field.setAttribute("aria-label",step.title); control.appendChild(field);
+      if(step.last){
+        const refVal=($("regRef").value||"").trim();
+        const box=document.createElement("div"); box.style.cssText="margin-top:10px;font-size:12px;text-align:center";
+        if(refVal){ box.textContent="🎁 Code parrain appliqué : "+refVal.toUpperCase(); box.style.color="#ffd100"; }
+        else {
+          const lk=document.createElement("button"); lk.type="button"; lk.className="auth-classic-toggle"; lk.textContent="J’ai un code d’invitation";
+          lk.addEventListener("click",()=>{const r=document.createElement("input");r.id="wizardRef";r.className="game-input";r.placeholder="Code invitation";r.style.marginTop="8px";box.innerHTML="";box.appendChild(r);r.focus();});
+          box.appendChild(lk);
+        }
+        control.appendChild(box);
+      }
+      next.textContent=step.last?"Créer mon compte":"Continuer";
       field.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();next.click();}});
       field.focus();
     }
-    function advance(skipStep){
-      const step=steps[stepIndex], field=$("wizardValue"), original=$(step.key);
-      const value=skipStep?"":field.value.trim();
-      if(!skipStep){
-        if(step.key==="regName" && value.length<2){field.focus();field.setCustomValidity("Entre ton nom complet.");field.reportValidity();return;}
-        if(step.key==="regEmail" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)){field.focus();field.setCustomValidity("Entre une adresse e-mail valide.");field.reportValidity();return;}
-        if(step.key==="regPhone" && value.replace(/\D/g,"").length<7){field.focus();field.setCustomValidity("Entre un numéro de téléphone valide.");field.reportValidity();return;}
-        if(step.key==="regPass" && value.length<6){field.focus();field.setCustomValidity("Le mot de passe doit contenir au moins 6 caractères.");field.reportValidity();return;}
+    function advance(){
+      const step=steps[stepIndex], field=$("wizardValue"), value=field.value.trim();
+      const bad=m=>{field.setCustomValidity(m);field.reportValidity();field.focus();field.addEventListener("input",()=>field.setCustomValidity(""),{once:true});};
+      if(step.key==="regPhone"){
+        const c=$("wizardCountry").value;
+        if(typeof window.validateCountryPhone==="function"){const r=window.validateCountryPhone(c,value);if(!r.ok)return bad(r.message||"Numéro invalide.");}
+        else if(value.replace(/\D/g,"").length<7)return bad("Entre un numéro valide.");
+        $("regCountry").value=c; $("regCountry").dispatchEvent(new Event("change",{bubbles:true}));
       }
-      original.value=value;
-      if(step.key==="regCountry") original.dispatchEvent(new Event("change",{bubbles:true}));
-      addBubble(skipStep?"Je n'ai pas de code d'invitation.":(step.key==="regPass"?"Mot de passe défini (masqué).":value),"user");
+      if(step.key==="regEmail" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value))return bad("Entre une adresse e-mail valide.");
+      if(step.key==="regPass" && value.length<6)return bad("Le mot de passe doit contenir au moins 6 caractères.");
+      $(step.key).value=value;
+      addBubble(step.key==="regPass"?"Mot de passe défini (masqué).":value,"user");
       if(stepIndex<steps.length-1){
-        stepIndex++;
-        addBubble(steps[stepIndex].prompt,"bot");
-        renderStep();
+        stepIndex++; addBubble(steps[stepIndex].prompt,"bot"); renderStep();
       } else {
-        addBubble("Tout est prêt ! Je lance la création sécurisée de ton compte.","bot");
-        $("registerClassicFields").classList.remove("hidden");
-        $("registerClassicFields").style.position="absolute";
-        $("registerClassicFields").style.left="-10000px";
-        $("registerClassicFields").style.width="1px";
-        $("registerClassicFields").style.height="1px";
-        $("registerClassicFields").style.overflow="hidden";
-        const submit=document.createElement("button");
-        submit.type="submit"; submit.className="hidden"; submit.id="wizardSubmitProxy";
-        $("registerForm").appendChild(submit);
-        submit.click();
-        next.disabled=true; skip.disabled=true; next.textContent="Création en cours…";
+        const wr=$("wizardRef"); if(wr && wr.value.trim()) $("regRef").value=wr.value.trim().toUpperCase();
+        if(!$("regName").value.trim()){
+          const n=($("regEmail").value.split("@")[0]||"").replace(/[._\-\d]+/g," ").trim();
+          $("regName").value=n?n.replace(/\b\w/g,c=>c.toUpperCase()):"Membre Vinto";
+        }
+        addBubble("Parfait ! Création de ton compte…","bot");
+        const cf=$("registerClassicFields"); cf.classList.remove("hidden");
+        cf.style.cssText="position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden";
+        const submit=document.createElement("button"); submit.type="submit"; submit.className="hidden"; submit.id="wizardSubmitProxy";
+        $("registerForm").appendChild(submit); submit.click();
+        next.disabled=true; next.textContent="Création en cours…";
+        setTimeout(()=>{ if(document.body.classList.contains("auth-mode")){ next.disabled=false; next.textContent="Créer mon compte"; submit.remove(); } },7000);
       }
     }
-    next.addEventListener("click",()=>advance(false));
-    skip.addEventListener("click",()=>advance(true));
+    next.addEventListener("click",()=>advance());
     $("wizardClassic").addEventListener("click",()=>{
       wizard.classList.add("hidden");
       $("registerClassicFields").classList.remove("hidden");
@@ -4618,6 +4613,7 @@ onAuthStateChanged(auth, async (user) => {
       $("registerClassicFields").style.height="";
       $("registerClassicFields").style.overflow="";
     });
+    chat.innerHTML=""; addBubble(steps[0].prompt,"bot");
     renderStep();
   }
 
@@ -5113,7 +5109,7 @@ onAuthStateChanged(auth, async (user) => {
   function penStart() {
     if (P.starting || (P.s && !P.s.over)) return;
     var stake = penStake();
-    if (!isFinite(stake) || stake < 200) { toast("Penalty : mise minimale de 200 XOF."); return; }
+    if (!isFinite(stake) || stake < 300) { toast("Penalty : mise minimale de 300 XOF."); return; }
     P.starting = true; penRender(); penReset();
     call("penalty_start", { stake: stake }).then(function (g) {
       setNet(true); applyWallet(g.wallet);
@@ -5761,7 +5757,7 @@ onAuthStateChanged(auth, async (user) => {
     var r = C.r;
     if (C.starting || !r || r.phase !== "waiting" || myBetNow()) return;
     var stake = crashStakeValue();
-    if (!isFinite(stake) || stake < 500) { toast("Aviator : mise minimale de 500 XOF."); return; }
+    if (!isFinite(stake) || stake < 300) { toast("Aviator : mise minimale de 300 XOF."); return; }
     C.starting = true; C.sig = ""; renderControls();
     call("crash_start", { stake: stake }).then(function (g) {
       C.starting = false; setNet(true); applyWallet(g.wallet);
@@ -5990,7 +5986,7 @@ try {
  onAuthStateChanged(auth,async user=>{
   liveUser=user;if(!user)return;
   const status=document.getElementById('liveProfileStatus');
-  try{const snap=await getDoc(doc(db,'publicGameProfiles',user.uid));if(snap.exists()){const d=snap.data();document.getElementById('liveNickname').value=d.nickname||'';if(d.photoUrl){preview.src=d.photoUrl;preview.style.display='block';}}}catch(e){status.textContent='Profil non chargé : vérifie les règles Firestore.';}
+  try{const snap=await getDoc(doc(db,'publicGameProfiles',user.uid));if(snap.exists()){const d=snap.data();document.getElementById('liveNickname').value=d.nickname||'';if(d.photoUrl){setTimeout(function(){window.syncLiveProfile&&window.syncLiveProfile(d.nickname,d.photoUrl);},1200);preview.src=d.photoUrl;preview.style.display='block';}}}catch(e){status.textContent='Profil non chargé : vérifie les règles Firestore.';}
  });
  document.getElementById('saveLiveProfile')?.addEventListener('click',async()=>{
   const status=document.getElementById('liveProfileStatus'), nickname=document.getElementById('liveNickname').value.trim();
@@ -5999,11 +5995,19 @@ try {
   const btn=document.getElementById('saveLiveProfile');btn.disabled=true;status.textContent='Enregistrement…';
   try{let photoUrl=preview.src||'';if(selectedFile){const path=`publicGameProfiles/${liveUser.uid}/avatar`;const rr=ref(storage,path);await uploadBytes(rr,selectedFile,{contentType:selectedFile.type});photoUrl=await getDownloadURL(rr);}
    if(!photoUrl)throw new Error('Ajoute une photo de profil.');
-   await setDoc(doc(db,'publicGameProfiles',liveUser.uid),{uid:liveUser.uid,nickname,photoUrl,public:true,updatedAt:Date.now()});status.textContent='Profil public enregistré. Tu peux utiliser le même profil pour Penalty et Crash.';
+   await setDoc(doc(db,'publicGameProfiles',liveUser.uid),{uid:liveUser.uid,nickname,photoUrl,public:true,updatedAt:Date.now()});window.syncLiveProfile&&window.syncLiveProfile(nickname,photoUrl);status.textContent='Profil public enregistré. Tu peux utiliser le même profil pour Penalty et Crash.';
   }catch(e){status.textContent=e.message||'Impossible d’enregistrer le profil.';}finally{btn.disabled=false;}
  });
  const feed=document.getElementById('vintoLiveFeed');
- onAuthStateChanged(auth,user=>{if(!user||!feed)return;try{const q=query(collection(db,'gameLiveEvents'),orderBy('createdAt','desc'),limit(30));onSnapshot(q,async snap=>{if(!snap.size){feed.innerHTML='<div class="empty">Aucune partie récente.</div>';return;}const rows=await Promise.all(snap.docs.map(async d=>{const e=d.data();let p={nickname:'Joueur',photoUrl:''};try{const ps=await getDoc(doc(db,'publicGameProfiles',e.userId));if(ps.exists())p=ps.data();}catch(_){}return `<div class="item" style="display:flex;align-items:center;gap:10px"><img src="${String(p.photoUrl||'').replace(/"/g,'&quot;')}" alt="" style="width:42px;height:42px;border-radius:50%;object-fit:cover"><div style="flex:1"><b>${String(p.nickname||'Joueur').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}</b><div class="small">${String(e.game||'Jeu')} · ${String(e.result||'Partie terminée')}</div></div><b>${Number(e.amount||0).toLocaleString('fr-FR')} FCFA</b></div>`;}));feed.innerHTML=rows.join('');});}catch(e){feed.textContent='Flux LIVE indisponible.';}});
+const LIVE_EP='https://gponsskpnilobazquwhe.supabase.co/functions/v1/vinto-live', LIVE_KEY='sb_publishable_m_Je46cbwGJxCGAdoagKvQ_NkAmWWyL';
+async function liveCall(user,body){const tk=await user.getIdToken();const r=await fetch(LIVE_EP,{method:'POST',headers:{'Content-Type':'application/json','apikey':LIVE_KEY,'x-firebase-token':tk},body:JSON.stringify(body)});return r.json();}
+window.syncLiveProfile=function(nick,photo){try{const u=auth.currentUser;if(!u||!nick)return;liveCall(u,{action:'profile_save',nickname:nick,photoUrl:photo||''}).catch(function(){});}catch(_){}};
+const escL=t=>String(t==null?'':t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+async function loadLive(user){try{const d=await liveCall(user,{action:'live_feed'});const list=Array.isArray(d.items)?d.items:[];if(!list.length){feed.innerHTML='<div class="empty">Aucune partie récente.</div>';return;}
+feed.innerHTML=list.map(e=>{const won=!!e.won,amt=won?Math.max(0,Number(e.payout||0)-Number(e.stake||0)):Number(e.stake||0);const ph=/^https:\/\//.test(e.photoUrl||'')?`<img src="${escL(e.photoUrl)}" alt="" style="width:42px;height:42px;border-radius:50%;object-fit:cover">`:`<div style="width:42px;height:42px;border-radius:50%;background:#3a2a10;color:#ffd100;display:flex;align-items:center;justify-content:center;font-weight:800">${escL((e.nickname||'J').charAt(0).toUpperCase())}</div>`;
+return `<div class="item" style="display:flex;align-items:center;gap:10px">${ph}<div style="flex:1"><b>${escL(e.nickname||'Joueur')}</b><div class="small">${escL(e.game)} · ${won?'Gagné 🏆':'Perdu'} · ${new Date(e.at).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})}</div></div><b style="color:${won?'#3ddc84':'#ff6b6b'}">${won?'+':'−'}${amt.toLocaleString('fr-FR')} FCFA</b></div>`;}).join('');}catch(_){if(!feed.children.length)feed.textContent='Flux LIVE indisponible.';}}
+let liveTimer=null;
+onAuthStateChanged(auth,user=>{clearInterval(liveTimer);if(!user||!feed)return;loadLive(user);liveTimer=setInterval(function(){if(!document.hidden)loadLive(user);},8000);});
 } catch(e){console.warn('VINTO LIVE profile module',e);}
 </script>
 
@@ -6011,16 +6015,154 @@ try {
 
 <style id="vinto-vip-media">.vinto-card-media{background:#12081c !important;overflow:hidden !important;height:220px !important;min-height:220px !important}.vinto-card-media img{object-fit:cover !important;object-position:center center !important;width:100% !important;height:100% !important;animation:vintoVipZoom 6.5s ease-in-out infinite !important;transform-origin:center center !important}@media (max-width:520px){.vinto-card-media{height:200px !important;min-height:200px !important}}</style>
 
-<style>#vintoInstall{position:fixed;left:12px;bottom:calc(78px + env(safe-area-inset-bottom,0px));z-index:99999;display:none;align-items:center;gap:8px;padding:11px 16px;border:2px solid #f5c542;border-radius:999px;background:linear-gradient(180deg,#e30613,#a00410);color:#fff;font:800 14px system-ui,sans-serif;box-shadow:0 6px 20px #0008}#vintoInstall.on{display:flex}</style>
-<button id="vintoInstall" type="button">📲 Installer l'application</button>
+<style id="vinto-fixes">
+body #bottomNav.hidden,body.auth-mode #bottomNav{display:none!important}
+.install-row{display:flex!important;align-items:center;gap:10px;margin:12px 2px 0;font-size:13px;font-weight:600;color:#f0d4e8!important;cursor:pointer}
+.install-row input{width:20px!important;height:20px!important;min-height:0!important;padding:0!important;margin:0!important;flex:none;accent-color:#e30613}
+.transfer-modal{position:fixed;inset:0;z-index:9500;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.82);padding:16px;overflow:auto}
+.transfer-modal form{width:100%;max-width:440px;background:#14100a;border:1px solid rgba(212,175,55,.4);border-radius:20px;padding:20px}
+#ptr{position:fixed;left:50%;top:-50px;width:42px;height:42px;margin-left:-21px;border-radius:50%;background:#e30613;color:#fff;display:flex;align-items:center;justify-content:center;font-size:22px;z-index:99999;box-shadow:0 4px 14px rgba(0,0,0,.5);pointer-events:none}
+.page:not(#page-crash):not(#page-penalty) *:not([class*="spin"]):not([class*="load"]):not([class*="skel"]),header *,nav *,.tabs *,body::before,body::after,.hero *,.brand *{animation:none!important}
+/* ===== FLUIDITÉ ===== */
+html{scroll-behavior:auto!important}
+html,body{background-attachment:scroll!important}
+*{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+button::after,.primary::after,.history-cta::after,.goldbtn::after,.mission-launch:after,.promo-banner::before,.vip-media::before,.vip-scan{animation:none!important;display:none!important}
+.vip-img,.vinto-card-media img,.vip .badge,.hero,.brand .logo-icon,.mission-launch,#joinMachineBtn,.vinto-badge,.vip-activated,.help-orb{animation:none!important}
+.page.active>*,.grid>*,.page.active .vip,#simBody tr{animation:none!important}
+.page.active{animation:fadeIn .18s ease-out!important}
+.vip:hover,.stat:hover,.bcard:hover,.vinto-card:hover,.status-card:hover{transform:none!important}
+.vinto-card,.vip,.item,.transaction-row,.card,.stat{content-visibility:auto;contain-intrinsic-size:auto 170px}
+.vinto-card-media img,.vip-media img{transform:none!important;will-change:auto}
+.tabs button,.tabs button *{transition:none!important}
+body{overscroll-behavior-y:none;-webkit-overflow-scrolling:touch}
+</style>
 <script>
 (function () {
   if ("serviceWorker" in navigator) window.addEventListener("load", function () { navigator.serviceWorker.register("sw.js").catch(function () {}); });
-  var ev = null, b = document.getElementById("vintoInstall");
-  if (!b || (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches)) return;
-  window.addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); ev = e; b.classList.add("on"); });
-  b.addEventListener("click", function () { if (!ev) return; ev.prompt(); ev.userChoice.then(function () { ev = null; b.classList.remove("on"); }); });
-  window.addEventListener("appinstalled", function () { b.classList.remove("on"); });
+  function lazyImgs(root) {
+    (root || document).querySelectorAll("img:not([loading])").forEach(function (i) { if (!i.closest("#splash")) { i.loading = "lazy"; i.decoding = "async"; } });
+  }
+  lazyImgs();
+  new MutationObserver(function (m) { m.forEach(function (x) { x.addedNodes.forEach(function (n) { if (n.nodeType === 1) lazyImgs(n); }); }); }).observe(document.body, { childList: true, subtree: true });
+  function say(m) { (window.toast || alert)(m); }
+  var ev = null, row = document.getElementById("installRow"), cb = document.getElementById("vintoInstallCheck");
+  var standalone = (window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone;
+  window.addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); ev = e; });
+  window.vintoAfterWelcome = function () {
+    if (standalone) return;
+    if (ev) { var e0 = ev; ev = null; try { e0.prompt(); } catch (_) {} return; }
+    if (/iphone|ipad|ipod/i.test(navigator.userAgent) && !sessionStorage.getItem("vInstIos")) {
+      sessionStorage.setItem("vInstIos", "1");
+      var d = document.createElement("div");
+      d.style.cssText = "position:fixed;inset:0;z-index:100000;background:rgba(0,0,0,.8);display:flex;align-items:center;justify-content:center;padding:18px";
+      d.innerHTML = '<div style="background:#14100a;border:1px solid rgba(212,175,55,.4);border-radius:18px;padding:20px;max-width:340px;color:#fff;text-align:center"><b style="font-size:17px">📲 Installer l’application</b><p style="font-size:14px;line-height:1.5;margin:12px 0">Touche le bouton Partager de Safari, puis « Sur l’écran d’accueil ».</p><button type="button" style="width:100%;min-height:44px;border-radius:12px;font-weight:800">OK</button></div>';
+      d.querySelector("button").onclick = function () { d.remove(); };
+      document.body.appendChild(d);
+    }
+  };
+  window.addEventListener("appinstalled", function () { if (row) row.style.display = "none"; });
+  if (row && cb) {
+    if (standalone) row.style.display = "none";
+    cb.addEventListener("change", function () {
+      if (!cb.checked) return;
+      if (ev) { ev.prompt(); ev.userChoice.then(function (c) { ev = null; if (c.outcome !== "accepted") cb.checked = false; }); }
+      else { cb.checked = false; say("Ouvre le menu du navigateur (⋮ ou Partager) puis « Ajouter à l’écran d’accueil »."); }
+    });
+  }
+
+  /* ---- Toast difficulté : admin uniquement ---- */
+  (function () {
+    var t0 = window.toast;
+    if (typeof t0 !== "function") return;
+    window.toast = function (m) {
+      if (/difficult/i.test(String(m || ""))) {
+        var u = window.fbAuth && window.fbAuth.currentUser;
+        if (!u || String(u.email || "").toLowerCase() !== "msourabi610@gmail.com") return;
+      }
+      return t0.apply(this, arguments);
+    };
+  })();
+  /* ---- Copie ---- */
+  function copyTxt(t, msg) {
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(function () { say(msg); }, function () { say("Copiez : " + t); });
+    else say("Copiez : " + t);
+  }
+  /* ---- Dépôt : Cameroun = Orange uniquement, +225 hors Côte d’Ivoire, nom à copier ---- */
+  function depCountry() {
+    var sel = document.querySelector("#depositMethodModal select") || document.getElementById("depositCountry");
+    return String((sel && sel.value) || (window.current && window.current.country) || "CI").toUpperCase();
+  }
+  function applyCM() {
+    var cm = depCountry() === "CM";
+    document.querySelectorAll("#depositMethodModal button,#depositMethodModal [data-method],#depositMethodModal option,#depositMethod option").forEach(function (o) {
+      var tx = (o.textContent || "") + " " + (o.getAttribute("data-method") || "") + " " + (o.getAttribute("onclick") || "") + " " + (o.value || "");
+      if (/wave|mtn/i.test(tx) && !/orange/i.test(tx)) { o.style.display = cm ? "none" : ""; if (o.tagName === "OPTION") o.disabled = cm; }
+    });
+    var m = document.getElementById("depositMethod");
+    if (cm && m) { m.value = "Orange Money"; }
+    try { if (cm && typeof pendingDeposit !== "undefined") pendingDeposit.method = "Orange Money"; } catch (_) {}
+  }
+  var _sds = window.showDepositStep;
+  if (typeof _sds === "function") window.showDepositStep = function () {
+    var cc = window.current && window.current.country, dc = document.getElementById("depositCountry");
+    if (cc && dc && !dc._auto) { dc._auto = true; if (Array.from(dc.options).some(function (o) { return o.value === cc; })) dc.value = cc; }
+    var r = _sds.apply(this, arguments); applyCM(); return r;
+  };
+  document.addEventListener("change", function (e) { if (e.target && e.target.tagName === "SELECT" && e.target.closest("#depositMethodModal,#depositPhoneModal")) applyCM(); });
+  function addNameBtn() {
+    ["ciNumberAction", "foreignPaymentActions"].forEach(function (id) {
+      var h = document.getElementById(id);
+      if (!h || h.classList.contains("hidden") || h.querySelector(".copy-name")) return;
+      var b = document.createElement("button"); b.type = "button"; b.className = "secondary copy-name";
+      b.textContent = "📋 Copier le nom : Vinto Investi";
+      b.style.cssText = "width:100%;margin-top:8px;min-height:46px;border-radius:14px;font-weight:800";
+      b.onclick = function () { copyTxt("Vinto Investi", "Nom copié : Vinto Investi"); };
+      h.appendChild(b);
+    });
+  }
+  var _gtp = window.goToPayment;
+  if (typeof _gtp === "function") window.goToPayment = function () {
+    try { if (depCountry() === "CM" || (pendingDeposit.country === "CM")) pendingDeposit.method = "Orange Money"; } catch (_) {}
+    var r = _gtp.apply(this, arguments); addNameBtn(); return r;
+  };
+  /* ---- Tirer vers le bas pour actualiser ---- */
+  (function () {
+    var ind = document.createElement("div"); ind.id = "ptr"; ind.textContent = "↻"; document.body.appendChild(ind);
+    var y0 = null, d = 0;
+    function top() { return (window.scrollY || document.documentElement.scrollTop || 0) <= 0; }
+    function scrolledInner(t) { while (t && t !== document.body) { if (t.scrollTop > 0) return true; t = t.parentElement; } return false; }
+    document.addEventListener("touchstart", function (e) {
+      y0 = (e.touches.length === 1 && top() && !scrolledInner(e.target) && !e.target.closest("input,textarea,select,.vg,canvas,.transfer-modal,.confirm-overlay")) ? e.touches[0].clientY : null; d = 0;
+    }, { passive: true });
+    document.addEventListener("touchmove", function (e) {
+      if (y0 === null) return;
+      d = e.touches[0].clientY - y0;
+      if (d > 0 && top()) { var p = Math.min(d * 0.5, 90); ind.style.transform = "translateY(" + (p + 50) + "px) rotate(" + (d * 3) + "deg)"; }
+      else { ind.style.transform = ""; }
+    }, { passive: true });
+    document.addEventListener("touchend", function () {
+      if (y0 === null) return;
+      var go = d > 130; y0 = null;
+      if (go) { ind.style.transition = "transform .2s"; ind.style.transform = "translateY(100px)"; setTimeout(function () { location.reload(); }, 150); }
+      else ind.style.transform = "";
+    }, { passive: true });
+  })();
+  /* Lien de parrainage : ouvre directement l'inscription avec le code du parrain */
+  function goRegisterFromLink() {
+    try {
+      var p = new URLSearchParams(location.search).get("ref");
+      if (p && typeof switchAuth === "function" && document.body.classList.contains("auth-mode")) switchAuth("register");
+    } catch (_) {}
+  }
+  window.addEventListener("load", function () { goRegisterFromLink(); setTimeout(goRegisterFromLink, 1500); });
+  var sh = document.getElementById("shareRefLink");
+  if (sh) sh.addEventListener("click", function () {
+    var l = (document.getElementById("myRefLink") || {}).value || "";
+    if (!l) return say("Lien indisponible");
+    if (navigator.share) navigator.share({ title: "Vinto", text: "Rejoins-moi sur Vinto", url: l }).catch(function () {});
+    else window.open("https://wa.me/?text=" + encodeURIComponent("Rejoins-moi sur Vinto : " + l), "_blank");
+  });
 })();
 </script>
 </body>
