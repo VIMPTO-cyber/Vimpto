@@ -854,10 +854,10 @@
         <div class="vg-history" id="vgCrashHistory" aria-label="Dernières manches"></div>
 
         <div class="vg-card vg-crashcard">
-          <label class="vg-label" for="crashStake">Mise pour le prochain vol <em>minimum 500</em></label>
+          <label class="vg-label" for="crashStake">Mise pour le prochain vol <em>minimum 300</em></label>
           <div class="vg-stakebox" id="vgCrashStakeBox">
             <button type="button" data-half aria-label="Diviser la mise par deux">½</button>
-            <input id="crashStake" type="number" inputmode="numeric" min="500" step="100" value="500">
+            <input id="crashStake" type="number" inputmode="numeric" min="300" step="100" value="300">
             <button type="button" data-double aria-label="Doubler la mise">×2</button>
           </div>
           <div class="vg-launch">
@@ -955,10 +955,10 @@
         </div>
 
         <div class="vg-card vg-setup">
-          <label class="vg-label" for="vgPenStake">Mise en XOF <em>minimum 200</em></label>
+          <label class="vg-label" for="vgPenStake">Mise en XOF <em>minimum 300</em></label>
           <div class="vg-stakebox" id="vgPenStakeBox">
             <button type="button" data-half aria-label="Diviser la mise par deux">½</button>
-            <input id="vgPenStake" type="number" inputmode="numeric" min="200" step="100" value="200">
+            <input id="vgPenStake" type="number" inputmode="numeric" min="300" step="100" value="300">
             <button type="button" data-double aria-label="Doubler la mise">×2</button>
           </div>
           <div class="vg-chips" id="vgPenChips">
@@ -1614,46 +1614,34 @@ function renderPlans() {
   ]);
   const photo = (i) => bottlePhotos[i] || bottlePhotos[bottlePhotos.length - 1];
 
-  const cards = PLANS.map((p, i) => `
-    <article class="vinto-card vip-tier-${Math.min(4, Math.floor(i / 3))}" style="--i:${i}">
-      <div class="vinto-card-media">
-        <img src="${photo(i)}" alt="Visuel premium VINTO — ${p.name}" loading="lazy" decoding="async">
-        <span class="vinto-badge">${p.tag || ("VIP " + (i+1))}</span>
+  const lockBtn = (i, label) => window.vipPlanLocks?.[i]
+    ? `<button class="vp-cta" disabled>🔒 ${label}</button>`
+    : `<button class="vp-cta" onclick="invest(${i})">Investir maintenant</button>`;
+  const planCard = (p, i, compact) => `
+    <article class="vp-card vp-t${Math.min(4, Math.floor(i / 3))}${compact ? " vp-compact" : ""}">
+      <div class="vp-media">
+        <img src="${photo(i)}" alt="${p.name}" loading="lazy" decoding="async">
+        <span class="vp-badge">${p.tag || ("VIP " + (i + 1))}</span>
+        <span class="vp-days">${p.days} jours</span>
       </div>
-      <div class="vinto-card-body">
-        <h3>${p.name}</h3>
-        <div class="vinto-price">${money(p.price)}</div>
-        <ul class="vinto-meta">
-          <li><span>Gain / jour</span> <b>${money(p.daily || p.gain)}</b></li>
-          <li><span>Durée</span> <b>${p.days} jours</b></li>
-        </ul>
-        ${window.vipPlanLocks?.[i]
-          ? '<button class="vinto-btn locked" disabled>🔒 Indisponible</button>'
-          : `<button class="vinto-btn" onclick="invest(${i})">Activer</button>`}
+      <div class="vp-body">
+        <h3 class="vp-name">${p.name}</h3>
+        <div class="vp-price">${money(p.price)}</div>
+        <div class="vp-stats">
+          <div><small>Gain / jour</small><b>${money(p.daily || p.gain)}</b></div>
+          <div><small>Durée</small><b>${p.days} j</b></div>
+          <div><small>Gain total</small><b>${money(p.total || ((p.daily || p.gain) * p.days))}</b></div>
+        </div>
+        ${lockBtn(i, "Indisponible")}
       </div>
-    </article>
-  `).join("");
+    </article>`;
+  const cards = PLANS.map((p, i) => planCard(p, i, false)).join("");
 
   const grid = document.getElementById("vipGrid");
   if (grid) grid.innerHTML = cards;
 
   const feat = document.getElementById("featured");
-  if (feat) feat.innerHTML = PLANS.slice(0, 3).map((p, i) => `
-    <article class="vinto-card compact" style="--i:${i}">
-      <div class="vinto-card-media">
-        <img src="${photo(i)}" alt="Visuel premium VINTO — ${p.name}" loading="lazy">
-        <span class="vinto-badge">${p.tag || ("VIP " + (i+1))}</span>
-      </div>
-      <div class="vinto-card-body">
-        <h3>${p.name}</h3>
-        <div class="vinto-price">${money(p.price)}</div>
-        <p class="vinto-sub">Gain total ${money(p.total)} · ${p.days} j</p>
-        ${window.vipPlanLocks?.[i]
-          ? '<button class="vinto-btn locked" disabled>🔒 Verrouillé</button>'
-          : `<button class="vinto-btn" onclick="invest(${i})">Activer</button>`}
-      </div>
-    </article>
-  `).join("");
+  if (feat) feat.innerHTML = PLANS.slice(0, 3).map((p, i) => planCard(p, i, true)).join("");
 
   const adminPlans = document.getElementById("adminPlans");
   if (adminPlans) adminPlans.innerHTML = PLANS.map((p, i) => `
@@ -4571,7 +4559,7 @@ onAuthStateChanged(auth, async (user) => {
       }
       next.textContent=step.last?"Créer mon compte":"Continuer";
       field.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();next.click();}});
-      field.focus();
+      if(stepIndex>0) field.focus();
     }
     function advance(){
       const step=steps[stepIndex], field=$("wizardValue"), value=field.value.trim();
@@ -5933,8 +5921,8 @@ onAuthStateChanged(auth, async (user) => {
   function init() {
     if (!$("pnScene") || !$("crashStart")) return;
     buildPenLadder(); resetFlight(); renderControls(); penRender();
-    bindStake("vgPenStake", "vgPenStakeBox", "vgPenChips", 200);
-    bindStake("crashStake", "vgCrashStakeBox", "vgCrashChips", 500);
+    bindStake("vgPenStake", "vgPenStakeBox", "vgPenChips", 300);
+    bindStake("crashStake", "vgCrashStakeBox", "vgCrashChips", 300);
     $("penStart").addEventListener("click", penStart);
     $("penCashout").addEventListener("click", penCashout);
     document.querySelectorAll(".pn-zone").forEach(function (z) {
@@ -6023,6 +6011,25 @@ body #bottomNav.hidden,body.auth-mode #bottomNav{display:none!important}
 .transfer-modal form{width:100%;max-width:440px;background:#14100a;border:1px solid rgba(212,175,55,.4);border-radius:20px;padding:20px}
 #ptr{position:fixed;left:50%;top:-50px;width:42px;height:42px;margin-left:-21px;border-radius:50%;background:#e30613;color:#fff;display:flex;align-items:center;justify-content:center;font-size:22px;z-index:99999;box-shadow:0 4px 14px rgba(0,0,0,.5);pointer-events:none}
 .page:not(#page-crash):not(#page-penalty) *:not([class*="spin"]):not([class*="load"]):not([class*="skel"]),header *,nav *,.tabs *,body::before,body::after,.hero *,.brand *{animation:none!important}
+#vipGrid{display:grid!important;grid-template-columns:1fr!important;gap:16px!important}
+@media(min-width:640px){#vipGrid{grid-template-columns:repeat(2,1fr)!important}}
+.vp-card{background:linear-gradient(160deg,#17130a,#0d0b06);border:1px solid rgba(245,196,0,.22);border-radius:22px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+.vp-media{position:relative;aspect-ratio:16/10;background:#0b0904;overflow:hidden}
+.vp-media img{width:100%;height:100%;object-fit:cover;display:block}
+.vp-media::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(13,11,6,.96))}
+.vp-badge{position:absolute;top:12px;left:12px;z-index:2;background:linear-gradient(135deg,#ffd100,#e08a00);color:#1a1200;font-weight:800;font-size:11px;letter-spacing:.06em;padding:6px 11px;border-radius:999px;text-transform:uppercase}
+.vp-days{position:absolute;top:12px;right:12px;z-index:2;background:rgba(0,0,0,.55);color:#fff;font-size:12px;font-weight:700;padding:6px 11px;border-radius:999px;border:1px solid rgba(255,255,255,.18)}
+.vp-body{padding:0 16px 18px;margin-top:-30px;position:relative;z-index:2}
+.vp-name{margin:0 0 2px!important;font-size:17px!important;font-weight:800!important;color:#fff!important}
+.vp-price{font-size:28px;font-weight:900;color:#ffd100;letter-spacing:-.5px;margin-bottom:14px}
+.vp-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:16px}
+.vp-stats div{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:10px 4px;text-align:center}
+.vp-stats small{display:block;font-size:10.5px;color:#b9ad8a;margin-bottom:4px}
+.vp-stats b{font-size:12.5px;color:#fff}
+.vp-cta{width:100%!important;min-height:50px!important;border:0!important;border-radius:14px!important;background:linear-gradient(135deg,#ffd100,#e08a00)!important;color:#1a1200!important;font-weight:900!important;font-size:15px!important}
+.vp-cta:disabled{background:#2a2518!important;color:#8c8470!important}
+.vp-compact .vp-stats{display:none}
+.vp-compact .vp-price{margin-bottom:12px}
 /* ===== FLUIDITÉ ===== */
 html{scroll-behavior:auto!important}
 html,body{background-attachment:scroll!important}
