@@ -175,7 +175,7 @@
         <div id="sponsorBox" class="notice hidden" style="margin-top:4px;margin-bottom:4px">
           <div style="font-size:12px;letter-spacing:.4px;opacity:.9;margin-bottom:4px">PARRAIN</div>
           <div style="font-weight:800;font-size:16px">N° parent : <span id="sponsorPhoneDisplay">—</span></div>
-          <div class="small" style="margin-top:6px">Commission de parrainage : <b>30 %</b> (N1) · <b>3 %</b> (N2) · <b>2 %</b> (N3)</div>
+          <div class="small" style="margin-top:6px">Commission de parrainage : <b>20 %</b> (N1) · <b>3 %</b> (N2) · <b>1 %</b> (N3)</div>
         </div>
         <button class="primary" type="submit">S’inscrire maintenant</button>
       
@@ -394,9 +394,9 @@
       <div class="deposit-cta-card" style="margin-bottom:18px">
         <form id="withdrawForm" class="form">
           <h3 style="margin-bottom:6px">Nouvelle demande</h3>
-          <p class="small" style="margin-bottom:12px">Minimum 1 000 XOF • Frais 18 % • Traitement après vérification</p>
+          <p class="small" style="margin-bottom:12px">Minimum 1 500 XOF • Frais 18 % • Traitement après vérification</p>
           <label>Montant demandé (XOF)
-            <input type="number" id="withdrawAmount" min="1000" step="100" required placeholder="Ex. 5000">
+            <input type="number" id="withdrawAmount" min="1500" step="100" required placeholder="Ex. 5000">
           </label>
           <label>Moyen de retrait
             <select id="withdrawMethod">
@@ -423,7 +423,7 @@
           <li>Au moins <b>un dépôt validé</b> sur le compte</li>
           <li>Au moins <b>un plan VIP actif</b></li>
           <li>Solde de retrait disponible suffisant</li>
-          <li>Minimum <b>1 000 XOF</b> • Frais <b>18 %</b> du montant demandé</li>
+          <li>Minimum <b>1 500 XOF</b> • Frais <b>18 %</b> du montant demandé</li>
         </ul>
       </div>
 
@@ -448,7 +448,7 @@
           <button class="primary" type="button" id="copyRefLink" style="padding:8px 14px;min-height:36px;font-size:12px">Copier le lien</button>
           <button class="secondary" type="button" id="shareRefLink" style="padding:8px 14px;min-height:36px;font-size:12px">Partager</button>
         </div>
-        <p class="small" style="margin-top:14px">Commissions d’invitation : <b>30 %</b> niveau 1 · <b>3 %</b> niveau 2 · <b>2 %</b> niveau 3, sur l’investissement des filleuls.</p>
+        <p class="small" style="margin-top:14px">Commissions d’invitation : <b>20 %</b> niveau 1 · <b>3 %</b> niveau 2 · <b>1 %</b> niveau 3, sur l’investissement des filleuls.</p>
       </div>
       <button type="button" class="primary" id="toggleReferrals" style="width:100%;margin:14px 0;font-size:17px;padding:14px" onclick="toggleReferralsPanel()">👥 Voir mes filleuls, leurs investissements et mes bonus</button>
       <div class="section" id="referralsPanel" style="display:none">
@@ -549,7 +549,7 @@
         </div>
         <div class="faq-item" data-cat="retrait">
           <button type="button" class="faq-q">Quel est le minimum de retrait et les frais ?</button>
-          <div class="faq-a">Le retrait minimum est de 1 000 XOF. Des frais de 18 % sont appliqués sur le montant demandé. Vous devez avoir au moins un plan VIP actif pour pouvoir demander un retrait.</div>
+          <div class="faq-a">Le retrait minimum est de 1 500 XOF. Des frais de 18 % sont appliqués sur le montant demandé. Vous devez avoir au moins un plan VIP actif pour pouvoir demander un retrait.</div>
         </div>
         <div class="faq-item" data-cat="retrait">
           <button type="button" class="faq-q">Quand mon retrait sera-t-il versé ?</button>
@@ -569,7 +569,7 @@
         </div>
         <div class="faq-item" data-cat="parrain">
           <button type="button" class="faq-q">Comment fonctionne le parrainage ?</button>
-          <div class="faq-a">Chaque membre dispose d’un code unique et d’un lien personnel (votre lien personnel ?ref=VOTRE_CODE). Quand un filleul ouvre ce lien, le formulaire d’inscription affiche automatiquement votre code et votre numéro de téléphone (parrain). Commissions : 30 % (N1), 3 % (N2), 2 % (N3) sur les investissements de votre équipe.</div>
+          <div class="faq-a">Chaque membre dispose d’un code unique et d’un lien personnel (votre lien personnel ?ref=VOTRE_CODE). Quand un filleul ouvre ce lien, le formulaire d’inscription affiche automatiquement votre code et votre numéro de téléphone (parrain). Commissions : 20 % (N1), 3 % (N2), 1 % (N3) sur les investissements de votre équipe.</div>
         </div>
         <div class="faq-item" data-cat="parrain">
           <button type="button" class="faq-q">Où voir mes filleuls et mon code ?</button>
@@ -665,7 +665,7 @@
           <h3 style="color:var(--text);margin-bottom:12px">Règles des plans VIP Vinto</h3>
           <p><b>Activation.</b> Un plan ne peut être activé que si le solde de dépôt validé disponible est supérieur ou égal au prix du plan. Le solde disponible = somme des dépôts « Validé » − somme des prix des investissements déjà enregistrés.</p>
           <p><b>Gains.</b> Les gains affichés (journalier / total) sont ceux du catalogue VIP au moment de l’activation. Ils alimentent le calcul du solde de retrait selon la formule en vigueur dans l’application (gain journalier × durée du plan, sous réserve des règles de validation des retraits).</p>
-          <p><b>Retrait des gains.</b> Un retrait peut être refusé si le solde disponible est insuffisant, si aucun plan VIP n’est actif, ou si les informations Mobile Money sont incorrectes. Les frais de 18 % sont déduits du montant demandé (minimum de retrait : 1 000 XOF).</p>
+          <p><b>Retrait des gains.</b> Un retrait peut être refusé si le solde disponible est insuffisant, si aucun plan VIP n’est actif, ou si les informations Mobile Money sont incorrectes. Les frais de 18 % sont déduits du montant demandé (minimum de retrait : 1 500 XOF).</p>
           <p><b>Exactitude des demandes de dépôt.</b> Toute information fausse ou tout paiement non effectué peut entraîner le refus du dépôt. <b>Toute fraude peut entraîner la suspension du compte.</b></p>
           <p><b>Multi-comptes.</b> La création de comptes multiples dans le but de contourner les règles (bonus, parrainage, limites) est interdite et peut entraîner la suspension de l’ensemble des comptes liés.</p>
           <p><b>Évolution du catalogue.</b> Vinto peut ajouter, retirer ou modifier des plans VIP. Les plans déjà activés conservent les paramètres enregistrés au moment de l’activation.</p>
@@ -757,7 +757,7 @@
         </div>
         <div class="section" id="adminCommissionsSection">
           <h2>🤝 Commissions de parrainage</h2>
-          <p class="small" style="margin:-6px 0 10px;color:var(--muted)">30 % / 3 % / 2 % selon le niveau d’équipe.</p>
+          <p class="small" style="margin:-6px 0 10px;color:var(--muted)">20 % / 3 % / 1 % selon le niveau d’équipe.</p>
           <button type="button" class="primary" onclick="adminCommissionsPreview()">Calculer les commissions à verser</button>
           <div id="adminCommissionsBox" style="margin-top:12px"></div>
         </div>
@@ -2359,8 +2359,8 @@ document.getElementById("withdrawForm").addEventListener("submit", async e => {
     return;
   }
   const amount = Number(document.getElementById("withdrawAmount").value);
-  if (amount < 1000) {
-    toast("Le retrait minimum est de 1 000 XOF.");
+  if (amount < 1500) {
+    toast("Le retrait minimum est de 1 500 XOF.");
     return;
   }
   const phone = document.getElementById("withdrawPhone").value.trim();
