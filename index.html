@@ -1511,13 +1511,73 @@ function adminTransferable(uid, excludeId) {
     .reduce((t, x) => t + Number(x.amount || 0), 0);
   const done = state.deposits.filter(x => same(x) && x.source === "transfer" && x.status === "Validé" && x.id !== excludeId)
     .reduce((t, x) => t + Number(x.amount || 0), 0);
-  return Math.floor(inv + mission - wd - done);
+  const gameG = Number((window.__adminWallets && window.__adminWallets[uid] && window.__adminWallets[uid].gains) || 0);
+  return Math.floor(inv + mission + gameG - wd - done);
 }
 window.adminTransferable = adminTransferable;
+/* ===== Administration : voir et effacer les soldes d'un client ===== */
+window.__adminWallets = window.__adminWallets || null;
+var __adminWalletsAt = 0;
+function adminLoadWallets(force) {
+  if (!window.vintoCall || (!force && Date.now() - __adminWalletsAt < 15000)) return;
+  __adminWalletsAt = Date.now();
+  window.vintoCall("admin_wallets", {}).then(function (d) {
+    var m = {}; ((d && d.wallets) || []).forEach(function (w) { m[w.uid] = w; });
+    var first = !window.__adminWallets; window.__adminWallets = m;
+    if (first) { try { renderAdmin(); } catch (_) {} }
+  }).catch(function () {});
+}
+function adminBalances(uid) {
+  const same = x => String(x.userId || x.uid || "") === String(uid);
+  const w = (window.__adminWallets && window.__adminWallets[uid]) || { capital: 0, gains: 0, totalStaked: 0 };
+  const u = state.users.find(x => String(uidOf(x) || "") === String(uid)) || {};
+  const depOk = state.deposits.filter(x => same(x) && x.status === "Validé").reduce((t, x) => t + Number(x.amount || 0), 0);
+  const spent = state.investments.filter(x => same(x) && !x.adminGranted && (String(x.status || "").startsWith("Actif") || x.status === "Supprimé")).reduce((t, x) => t + Number(x.price || 0), 0);
+  const rawDep = Math.floor(depOk - spent - Number(w.totalStaked || 0));
+  const inv = state.investments.filter(same).reduce((t, x) => t + investmentEarnedAmount(x), 0);
+  const wd = state.withdrawals.filter(x => same(x) && ["En attente", "Validé", "Payé"].includes(String(x.status || ""))).reduce((t, x) => t + Number(x.amount || 0), 0);
+  const trf = state.deposits.filter(x => same(x) && x.source === "transfer" && (x.status === "Validé" || x.status === "En attente")).reduce((t, x) => t + Number(x.amount || 0), 0);
+  const rawGains = Math.floor(inv + Number(u.missionRewardBalance || 0) + Number(w.gains || 0) - wd - trf);
+  return { dep: Math.max(0, rawDep), gains: Math.max(0, rawGains), game: Number(w.capital || 0), rawDep: rawDep, rawGains: rawGains, loaded: !!window.__adminWallets };
+}
+function adminBalHtml(uid) {
+  const b = adminBalances(uid), box = 'style="background:#120e08;border:1px solid #3a3018;border-radius:8px;padding:6px"';
+  return '<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-top:8px;font-size:11px">' +
+    '<div ' + box + '><b style="color:#c77dff">Dépôt</b><br>' + money(b.dep) + '</div>' +
+    '<div ' + box + '><b style="color:#c77dff">Gains</b><br>' + money(b.gains) + '</div>' +
+    '<div ' + box + '><b style="color:#c77dff">Capital jeu</b><br>' + (b.loaded ? money(b.game) : "…") + '</div></div>';
+}
+async function adminResetBalances(uid) {
+  const u = state.users.find(x => String(uidOf(x) || "") === String(uid));
+  if (!u) { toast("Client introuvable."); return; }
+  if (!window.vintoCall) { toast("Serveur de jeu indisponible. Recharge la page."); return; }
+  const b = adminBalances(uid);
+  const t = window.prompt("⚠ Effacer TOUS les soldes de " + (u.email || "ce client") + " ?\n\nDépôt : " + money(b.dep) + "\nGains : " + money(b.gains) + "\nCapital de jeu : " + money(b.game) + "\n\nCette action est définitive. Tape EFFACER pour confirmer.");
+  if (t !== "EFFACER") { toast("Annulé."); return; }
+  try {
+    await window.vintoCall("admin_reset_wallet", { uid: uid, confirm: "EFFACER" });          // capital de jeu → 0 (serveur)
+    if (b.rawDep > 0) {                                                                         // dépôt → 0 (ajustement négatif validé)
+      const id = "adj_" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+      const rec = { id: id, userId: uid, email: String(u.email || ""), amount: -b.rawDep, method: "Ajustement administrateur", phone: "", country: "", ref: "Soldes effacés par l’administrateur", proof: "", source: "admin_reset", status: "Validé", created: Date.now() };
+      await window.fbAdminWrite("deposits", id, rec, false);
+      state.deposits.push(rec);
+    }
+    if (b.rawGains > 0) {                                                                       // gains → 0
+      const next = Number(u.missionRewardBalance || 0) - b.rawGains;
+      await window.fbAdminWrite("profiles", uid, { missionRewardBalance: next }, true);
+      u.missionRewardBalance = next;
+    }
+    if (window.__adminWallets && window.__adminWallets[uid]) window.__adminWallets[uid].capital = 0;
+    toast("Soldes effacés pour " + (u.email || "ce client") + ".");
+    renderAdmin();
+  } catch (e) { toast((e && e.message) || "Effacement impossible. Réessaie."); }
+}
+window.adminResetBalances = adminResetBalances;
+
 function updateTransferAvail() {
   const el = document.getElementById("trfAvail");
   if (!el || !current) return;
-  el.textContent = money(Math.max(0, withdrawableBalance(false)));
+  el.textContent = money(Math.max(0, withdrawableBalance(true)));
 }
 function missionTarget(level) { return 5 * Math.pow(2, Math.max(0, (level || 1) - 1)); }
 function missionReward(level) { return 1000 * Math.pow(2, Math.max(0, (level || 1) - 1)); }
@@ -2430,7 +2490,7 @@ document.getElementById("transferForm")?.addEventListener("submit", async e => {
   if (current.status === "Suspendu" || current.status === "Banni") { toast("Compte suspendu. Contactez le support Vinto."); return; }
   const amount = Math.floor(Number(document.getElementById("transferAmount").value));
   if (!Number.isFinite(amount) || amount < 1) { toast("Entrez un montant valide."); return; }
-  const avail = Math.floor(withdrawableBalance(false));
+  const avail = Math.floor(withdrawableBalance(true));
   if (amount > avail) { toast("Montant trop élevé. Transférable : " + money(Math.max(0, avail)) + "."); return; }
   if (!confirm("Demander le transfert de " + money(amount) + " de vos gains vers votre solde de dépôt ?\nL’administrateur doit le valider. Le montant est réservé en attendant. Sans frais.")) return;
   if (!window.isFirebaseReady?.() || !window.fbAuth?.currentUser || typeof window.transferGainsToDeposit !== "function") {
@@ -2646,6 +2706,7 @@ window.refreshAdminDeposits = async function() {
 };
 
 function renderAdmin() {
+  try { adminLoadWallets(); } catch (_) {}
   if (!adminOpen) return;
   document.getElementById("adminUsersCount").textContent = state.users.length;
   document.getElementById("pendingDeposits").textContent = state.deposits.filter(x => x.status === "En attente" && x.source !== "transfer").length;
@@ -2766,6 +2827,7 @@ function renderAdmin() {
               <div><b>Filleuls</b><span>${kids.length}</span></div>
               <div><b>Ses inv.</b><span>${activeInvs.length} · ${money(myAmount)}</span></div>
             </div>
+            ${adminBalHtml(uid)}
             <div style="margin-top:6px">
               <b style="font-size:10px;color:#c77dff;text-transform:uppercase;letter-spacing:.3px">Investissements</b>
               ${invLines}
@@ -2774,6 +2836,7 @@ function renderAdmin() {
               ${statusBtns}
               <button class="success" onclick="adminCreditMember('${uid}')">💰 Envoyer argent</button>
               <button class="secondary" onclick="adminAssignVip('${uid}')">👑 Envoyer plan VIP</button>
+              <button class="danger" onclick="adminResetBalances('${uid}')">🧹 Effacer les soldes</button>
             </div>
           </div>`;
       }).join("");
@@ -5270,6 +5333,7 @@ onAuthStateChanged(auth, async (user) => {
     return api;
   })();
 
+  window.vintoCall = function (a, p, t) { return call(a, p, t); };
   function penReset(keep) {
     try { $("pnKeeper").style.removeProperty("--kx"); } catch (_) {}
     KK.reset();
