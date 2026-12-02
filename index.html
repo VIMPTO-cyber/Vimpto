@@ -1728,6 +1728,18 @@ function renderPlans() {
   `).join("");
 }
 
+// Explique la vraie cause d'un échec d'investissement (au lieu d'un « serveur injoignable » trompeur).
+function investFailText(cfErr, fsErr) {
+  const code = e => e ? (String(e.code || "").replace(/^(functions|firestore)\//, "") || "inconnu") : "";
+  const cc = code(cfErr), fc = code(fsErr);
+  const BUSINESS = ["failed-precondition", "invalid-argument", "permission-denied", "resource-exhausted", "aborted", "out-of-range", "unimplemented"];
+  if (cc === "no-session" || cc === "unauthenticated") return "Session expirée. Déconnecte-toi puis reconnecte-toi, puis réessaie. [" + cc + "]";
+  if (cfErr && BUSINESS.indexOf(cc) !== -1) return "Refusé par le serveur : " + (cfErr.message && cfErr.message !== cc ? cfErr.message : "demande non autorisée") + " [" + cc + "]";
+  if (fsErr && fc === "permission-denied") return "Firebase refuse l’enregistrement : la fonction serveur « createInvestment » ne répond pas [" + cc + "] et les règles Firestore bloquent l’écriture directe [" + fc + "]. Rien n’a été activé.";
+  if (fsErr && (fc === "unavailable" || fc === "deadline-exceeded")) return "Connexion à Firebase trop lente ou coupée. Vérifie internet puis réessaie. [" + cc + " / " + fc + "] Rien n’a été activé.";
+  return "Enregistrement impossible : la fonction serveur « createInvestment » ne répond pas [" + (cc || "?") + "]" + (fsErr ? " et l’écriture directe a échoué [" + fc + "]" : "") + ". Rien n’a été activé.";
+}
+
 function invest(i) {
   if (!current) return;
   const p = PLANS[i];
@@ -1754,7 +1766,9 @@ function invest(i) {
     showPage("deposit");
     return;
   }
-  (async () => {
+  if (window.__investBusy) { toast("Enregistrement en cours, patiente quelques secondes…"); return; }
+  window.__investBusy = true;
+  (async () => { try {
     const inv = {
       id: "inv_" + Date.now().toString(36) + Math.random().toString(36).slice(2, 7),
       userId: uidOf(current),
@@ -1771,43 +1785,29 @@ function invest(i) {
     };
     // Investissement direct (fiable). Les commissions de parrainage sont versées depuis le panneau admin.
     try {
-      let synced = false;
-      // 1) Essai Cloud Function
+      let synced = false, cfErr = null, fsErr = null;
+      // 1) Fonction serveur « createInvestment » (vérifie tout côté serveur)
       try {
         if (window.fbAuth && window.fbAuth.currentUser && typeof window.syncInvestmentToFirebase === "function") {
           await window.syncInvestmentToFirebase(inv);
           synced = true;
+        } else {
+          cfErr = { code: "no-session", message: "Session Firebase non active." };
         }
-      } catch (cfErr) {
-        console.warn("Cloud Function createInvestment indisponible, fallback local/Firestore:", cfErr);
+      } catch (e) {
+        cfErr = e;
+        console.warn("createInvestment :", e && e.code, e && e.message, e);
+        if (String((e && e.code) || "").replace("functions/", "") === "already-exists") synced = true; // déjà enregistré
       }
-      // 2) Fallback écriture Firestore directe
-      if (!synced) {
-        try {
-          if (typeof auth !== "undefined" && auth.currentUser && typeof setDoc === "function" && typeof doc === "function" && typeof db !== "undefined") {
-            const payload = {
-              id: inv.id,
-              userId: auth.currentUser.uid,
-              plan: inv.plan || p.name,
-              planIndex: i,
-              price: Number(inv.price) || p.price,
-              daily: Number(inv.daily) || p.daily,
-              days: Number(inv.days) || p.days,
-              gain: Number(inv.gain) || p.gain,
-              total: Number(inv.total) || p.total,
-              status: "Actif",
-              created: inv.created || Date.now(),
-              email: (auth.currentUser.email || current.email || "").toLowerCase()
-            };
-            await setDoc(doc(db, "investments", inv.id), payload, { merge: true });
-            Object.assign(inv, payload);
-            synced = true;
-          }
-        } catch (fsErr) {
-          console.warn("Firestore invest fallback:", fsErr);
-        }
+      // 2) Seulement si la fonction serveur est ABSENTE ou ne répond pas (pas si elle a répondu « refusé ») :
+      //    écriture directe dans Firestore, que les règles Firestore acceptent ou refusent.
+      const cfCode = String((cfErr && cfErr.code) || "").replace("functions/", "");
+      const FN_DOWN = ["", "internal", "unavailable", "not-found", "deadline-exceeded", "unknown", "cancelled"];
+      if (!synced && cfErr && FN_DOWN.indexOf(cfCode) !== -1 && typeof window.fbInvestDirect === "function") {
+        try { await window.fbInvestDirect(inv); synced = true; }
+        catch (e) { fsErr = e; console.warn("Écriture directe Firestore :", e && e.code, e && e.message, e); }
       }
-      if (!synced) throw new Error("Serveur injoignable : investissement NON enregistré. Rien n’a été activé. Réessayez dans un instant.");
+      if (!synced) throw new Error(investFailText(cfErr, fsErr));
       // 3) Mise à jour locale (uniquement après confirmation du serveur)
       if (!inv.daily) inv.daily = p.daily;
       if (!inv.days) inv.days = p.days;
@@ -1849,7 +1849,7 @@ function invest(i) {
     showTxAnimation("success", "Félicitations !", "Votre investissement " + p.name + " a bien été accepté. Les gains journaliers arriveront chaque jour à 07h00 sur le solde de retrait (premier crédit demain 07h).");
     toast("Félicitations ! Investissement " + p.name + " accepté.");
     setTimeout(() => window.refreshMissionProgress && window.refreshMissionProgress(), 1200);
-  })();
+  } finally { window.__investBusy = false; } })();
 }
 
 function openMissions(){const el=document.getElementById("missionsModal");if(!el)return;el.classList.add("open");el.setAttribute("aria-hidden","false");if(window.refreshMissionProgress)window.refreshMissionProgress();}
@@ -3505,7 +3505,7 @@ catch (_) { db = getFirestore(fbApp); }
 const storage = getStorage(fbApp);
 try { storage.maxUploadRetryTime = 12000; storage.maxOperationRetryTime = 12000; } catch (_) {}
 const functions = getFunctions(fbApp, "europe-west1");
-const createInvestmentCallable = httpsCallable(functions, "createInvestment");
+const createInvestmentCallable = httpsCallable(functions, "createInvestment", { timeout: 20000 });
 window.createInvestmentCallable = createInvestmentCallable;
 window.syncInvestmentToFirebase = async function(record) {
   try {
@@ -3531,6 +3531,37 @@ window.syncInvestmentToFirebase = async function(record) {
     console.warn("syncInvestment", e);
     throw e;
   }
+};
+// Secours si la fonction serveur « createInvestment » est absente ou injoignable :
+// écriture directe dans Firestore. Ce sont les RÈGLES FIRESTORE qui acceptent ou refusent (catalogue exact, pour soi-même).
+window.fbInvestDirect = async function(record) {
+  if (!auth.currentUser || adminMode) throw Object.assign(new Error("Session membre requise."), { code: "no-session" });
+  const payload = {
+    id: record.id,
+    userId: auth.currentUser.uid,
+    plan: record.plan || "",
+    planIndex: record.planIndex,
+    price: Number(record.price) || 0,
+    daily: Number(record.daily) || 0,
+    days: Number(record.days) || 0,
+    gain: Number(record.gain) || 0,
+    total: Number(record.total) || 0,
+    status: "Actif",
+    created: record.created || Date.now(),
+    email: (auth.currentUser.email || "").toLowerCase()
+  };
+  const ref = doc(db, "investments", record.id);
+  try {
+    await Promise.race([
+      setDoc(ref, payload),
+      new Promise((_, rej) => setTimeout(() => rej(Object.assign(new Error("Pas de réponse de Firebase."), { code: "unavailable" })), 15000))
+    ]);
+  } catch (e) {
+    // déjà créé par la fonction serveur (réponse perdue) ? alors c'est bon
+    try { const s = await getDoc(ref); if (s.exists()) return payload; } catch (_) {}
+    throw e;
+  }
+  return payload;
 };
 window.fbUpdateOwnProfile = async function(fields) {
   if (!auth.currentUser || adminMode) throw new Error("Session membre requise.");
