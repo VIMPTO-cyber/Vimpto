@@ -40,7 +40,7 @@
 .pn-zone[data-r="2"]{top:66.666%}
 .pn-zone i{inset:5%;border-radius:8px}
 .pn-keeper .p-dive{translate:0 var(--ky,0%)}
-/* ===== Gardien : animations améliorées ===== */
+
 .pn-keeper .p-stand{animation:pnIdle 2.4s ease-in-out infinite}
 .pn-scene[data-state="ready"] .pn-keeper .p-stand{animation:pnAlert .8s ease-in-out infinite}
 .pn-scene[data-state="shooting"] .pn-keeper .p-stand{animation:pnCrouch .18s ease-out forwards}
@@ -111,7 +111,6 @@
     <div class="pill hidden" id="sessionPill" aria-hidden="true">VINTO</div>
   </header>
 
-  
   <section id="auth" class="section">
     <div class="auth-brand">
       <div class="auth-logo">V</div>
@@ -199,10 +198,8 @@
       </form>
     </div>
 
-    
   </section>
 
-  
   <main id="mainApp" class="hidden">
     
     <section id="page-home" class="page active">
@@ -280,7 +277,6 @@
       <div id="vipGrid" class="grid"></div>
     </section>
 
-    
     <section id="page-deposit" class="page">
       <div class="finance-hero" style="position:relative;overflow:hidden">
         <div style="position:absolute;inset:0;background:radial-gradient(ellipse at 20% 0%,rgba(199,125,255,.15),transparent 50%),radial-gradient(ellipse at 90% 80%,rgba(227,28,61,.12),transparent 45%);pointer-events:none"></div>
@@ -358,7 +354,6 @@
       </div>
     </section>
 
-    
     <section id="page-withdraw" class="page">
       <button type="button" class="primary" style="width:100%;margin:0 0 14px;font-size:17px;padding:14px" onclick="openTransfer()">🔄 Transférer mes gains vers mon dépôt</button>
       <div class="finance-hero">
@@ -394,6 +389,7 @@
       <div class="deposit-cta-card" style="margin-bottom:18px">
         <form id="withdrawForm" class="form">
           <h3 style="margin-bottom:6px">Nouvelle demande</h3>
+          <div id="withdrawInfo" style="margin-bottom:12px;padding:12px;border:1px solid #3a3018;border-radius:12px;background:#120e08"></div>
           <p class="small" style="margin-bottom:12px">Minimum 1 500 XOF • Frais 18 % • Traitement après vérification</p>
           <label>Montant demandé (XOF)
             <input type="number" id="withdrawAmount" min="1500" step="100" required placeholder="Ex. 5000">
@@ -435,7 +431,6 @@
       </div>
     </section>
 
-    
     <section id="page-referral" class="page">
       <div class="section-head"><h2>🔗 Mon équipe</h2></div>
       <div class="card">
@@ -458,7 +453,6 @@
       </div>
     </section>
 
-    
     <section id="page-account" class="page">
       <div class="section-head"><h2>👤 Mon compte</h2></div>
       <div class="finance-hero">
@@ -508,7 +502,6 @@
       </div>
     </section>
 
-    
     <section id="page-faq" class="page">
       <div class="section-head">
         <h2>❓ Centre d’aide & FAQ</h2>
@@ -590,7 +583,6 @@
       </div>
     </section>
 
-    
     <section id="page-support" class="page">
       <div class="section-head">
         <h2>🛟 Support Vinto</h2>
@@ -626,7 +618,6 @@
       </div>
     </section>
 
-    
     <section id="page-legal" class="page">
       <div class="section-head">
         <h2>📜 Conditions & confidentialité</h2>
@@ -791,13 +782,12 @@
           <div style="background:#1a0b10;border:1px solid #7a2433;border-radius:14px;padding:14px">
             <b style="display:block;margin-bottom:6px;color:#ff9aa8">Effacer tous les anciens membres</b>
             <p class="small" style="margin:0 0 10px;color:#d9b5bb">Supprime pour toujours : tous les membres (sauf ton compte admin), leurs dépôts, retraits, plans VIP, parrainages, et tout le capital / l’historique des jeux Penalty et Aviator. Les réglages (difficulté, plans) sont gardés. Impossible à annuler.</p>
-            <button type="button" class="secondary" onclick="adminCheckAuthKey()" style="width:100%;min-height:46px;margin-bottom:12px">🔑 Vérifier la clé Firebase (ne supprime rien)</button>
             <label class="small" for="resetPlatformConfirm" style="display:block;margin-bottom:6px">Pour confirmer, tape <b>EFFACER</b> :</label>
             <input id="resetPlatformConfirm" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="EFFACER" style="width:100%;min-height:48px;margin-bottom:10px">
             <button type="button" id="resetPlatformBtn" class="secondary" onclick="adminResetPlatform()" style="width:100%;min-height:52px;background:#9b1c31!important;border:2px solid #ff9aa8!important;color:#fff!important;font-weight:800">🧹 Effacer tous les anciens membres</button>
             <p id="resetPlatformStatus" class="small" style="margin:10px 0 0;color:#e5c17b;white-space:pre-line"></p>
           </div>
-          <p class="small" style="margin:10px 0 0;color:#aeb9cb">Après l’effacement, leurs comptes de connexion Firebase sont supprimés automatiquement (via Supabase) : ils doivent se réinscrire et repartent de zéro (solde, plans et jeux à 0). Si la clé Firebase n’est pas encore ajoutée dans Supabase, ils sont quand même refusés à la connexion.</p>
+          <p class="small" style="margin:10px 0 0;color:#aeb9cb">Après l’effacement : console Firebase → <b>Authentication → Utilisateurs</b>, coche les anciens comptes (pas le tien) puis <b>Supprimer</b>. Ils ne pourront plus se connecter (« Compte introuvable ») et devront s’inscrire d’abord. Tant que ce n’est pas fait, ils sont déjà refusés à la connexion.</p>
         </div>
       </div>
     </section>
@@ -1243,13 +1233,10 @@
   </div>
 </div>
 <script>
-// Authentification administrateur exclusivement par Firebase Auth.
 const ADMIN_EMAIL = "msourabi610@gmail.com";
 window.ADMIN_EMAIL = ADMIN_EMAIL;
-// Variable lue par les scripts classiques ; le module Firebase la met à jour.
 if (typeof window.adminMode === "undefined") window.adminMode = false;
 
-// Photos plans stylées (Wikimedia Commons — licences libres)
 const REF_SITE = (location.origin + location.pathname.replace(/[^\/]*$/, ""));
 const PREMIUM_ROBOT_IMAGE = "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7";
 const ROBOT_IMGS = [
@@ -1289,7 +1276,6 @@ const COUNTRIES = {
   ML: "🇲🇱 Mali"
 };
 
-// ===== Règles de numéros par pays (numéro national, sans l'indicatif) =====
 const PHONE_RULES = {
   CI: { name: "Côte d’Ivoire", adj: "ivoirien",   dial: "225", len: 10, starts: ["01","05","07"], groups: [2,2,2,2,2], example: "05 75 41 98 00" },
   BJ: { name: "Bénin",         adj: "béninois",   dial: "229", len: 10, starts: ["01"],           groups: [2,2,2,2,2], example: "01 97 12 34 56" },
@@ -1314,7 +1300,6 @@ function formatPhoneByRule(country, digits) {
   for (const g of r.groups) { out.push(digits.slice(i, i + g)); i += g; }
   return out.filter(Boolean).join(" ");
 }
-// Retourne { ok, value, message }
 window.validateCountryPhone = function(country, raw) {
   const r = PHONE_RULES[country];
   if (!r) return { ok: false, message: "Choisissez d’abord votre pays." };
@@ -1444,15 +1429,13 @@ function mergeTxLists(serverList, localList) {
   return Array.from(byId.values()).sort((a, b) => (b.created || 0) - (a.created || 0));
 }
 function money(n) {
-  return Math.round(n).toLocaleString("fr-FR") + " XOF";
+  return Math.round(Number(n) || 0).toLocaleString("fr-FR") + " XOF";
 }
-/** Jours de gains crédités : 1er versement demain à 07h00, puis chaque jour à 07h00. */
 function investmentPayoutDays(inv) {
   const maxDays = Number(inv.days || 0);
   const created = Number(inv.created || Date.now());
   if (!maxDays || !created) return 0;
   const start = new Date(created);
-  // Premier crédit = lendemain à 07:00 (heure locale)
   const first = new Date(start.getFullYear(), start.getMonth(), start.getDate() + 1, 7, 0, 0, 0);
   const now = new Date();
   if (now < first) return 0;
@@ -1464,13 +1447,11 @@ function investmentEarnedAmount(inv) {
   if (/^(Annul|Supprim)/i.test(String(inv.status || ""))) return 0;
   return Number(inv.daily || 0) * investmentPayoutDays(inv);
 }
-/** Argent transféré des gains vers le solde dépôt : demandes « En attente » (montant réservé) + « Validé ». */
 function myTransferredToDeposit() {
   return state.deposits
     .filter(x => matchesUser(x, current) && x.source === "transfer" && (x.status === "Validé" || x.status === "En attente"))
     .reduce((s, x) => s + Number(x.amount || 0), 0);
 }
-/** Solde de retrait. includeGame=false : sans gains de jeu (seule partie transférable vers le dépôt). */
 function withdrawableBalance(includeGame) {
   const inv = state.investments.filter(x => matchesUser(x, current))
     .reduce((s, x) => s + investmentEarnedAmount(x), 0);
@@ -1481,7 +1462,15 @@ function withdrawableBalance(includeGame) {
     + (includeGame ? Number(window.__vintoGameWallet?.gameGains || 0) : 0)
     - wd - myTransferredToDeposit();
 }
-/** Bouton « Vers mon dépôt » : ouvre la page Retrait et amène sur le formulaire de transfert. */
+function withdrawRules() {
+  const mine = state.investments.filter(x => matchesUser(x, current));
+  const hasInvest = mine.some(x => String(x.status || "").startsWith("Actif"));
+  const adminMoney = !!current.adminCreditUpdatedAt;
+  const adminPlanActive = mine.some(x => x.adminGranted && String(x.status || "").startsWith("Actif"));
+  const hasDeposit = state.deposits.some(x => matchesUser(x, current) && x.status === "Validé" && x.source !== "transfer")
+    || !!current.hasValidatedDeposit || adminMoney || adminPlanActive;
+  return { hasInvest, adminMoney, adminPlanActive, hasDeposit };
+}
 function openTransfer() {
   const m = document.getElementById("transferModal"); if (!m) return;
   if (m.parentNode !== document.body) document.body.appendChild(m); // sinon elle reste cachée dans la page Retrait
@@ -1492,7 +1481,6 @@ function openTransfer() {
 function closeTransfer() { const m = document.getElementById("transferModal"); if (m) m.style.display = "none"; }
 window.closeTransfer = closeTransfer;
 window.openTransfer = openTransfer;
-/** Page Équipe : affiche / masque la liste des filleuls. */
 function toggleReferralsPanel() {
   const p = document.getElementById("referralsPanel"), b = document.getElementById("toggleReferrals");
   if (!p) return;
@@ -1502,7 +1490,6 @@ function toggleReferralsPanel() {
   if (open) p.scrollIntoView({ behavior: "smooth", block: "start" });
 }
 window.toggleReferralsPanel = toggleReferralsPanel;
-/** Côté admin : gains réellement transférables d'un client (hors jeu), sans compter la demande excludeId. */
 function adminTransferable(uid, excludeId) {
   const same = x => String(x.userId || x.uid || "") === String(uid);
   const inv = state.investments.filter(same).reduce((t, x) => t + investmentEarnedAmount(x), 0);
@@ -1516,11 +1503,10 @@ function adminTransferable(uid, excludeId) {
   return Math.floor(inv + mission + gameG - wd - done);
 }
 window.adminTransferable = adminTransferable;
-/* ===== Administration : voir et effacer les soldes d'un client ===== */
 window.__adminWallets = window.__adminWallets || null;
 var __adminWalletsAt = 0;
 function adminLoadWallets(force) {
-  if (!window.vintoCall || (!force && Date.now() - __adminWalletsAt < 15000)) return;
+  if (!window.vintoCall || !window.adminMode || (!force && Date.now() - __adminWalletsAt < 15000)) return;
   __adminWalletsAt = Date.now();
   window.vintoCall("admin_wallets", {}).then(function (d) {
     var m = {}; ((d && d.wallets) || []).forEach(function (w) { m[w.uid] = w; });
@@ -1606,7 +1592,6 @@ function showTxAnimation(kind, title, message) {
       el.appendChild(sp);
     }
   }
-  // Le message disparaît automatiquement (ne reste pas à l'écran)
   const autoMs = success || failure ? 3200 : 2800;
   window.__unitriTxTimer = setTimeout(() => {
     const cur = document.getElementById("unitriTxEffect");
@@ -1629,6 +1614,7 @@ function escapeHtml(s) {
   return String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 }
 
+function jid(s) { return String(s == null ? "" : s).replace(/[^\w\-]/g, ""); }
 function uidOf(u) {
   if (!u) return null;
   return u.uid || u.id || null;
@@ -1666,7 +1652,6 @@ window.toggleVipPlanLock = async function(index) {
 try { window.vipPlanLocks = JSON.parse(localStorage.getItem("vintoVipPlanLocks") || "{}"); } catch (_) { window.vipPlanLocks = {}; }
 
 function renderPlans() {
-  /* Visuels VIP : 12 images Vimto (WebP légères) */
   const bottlePhotos = (window.__vipArt = window.__vipArt || [
     "data:image/webp;base64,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",
     "data:image/webp;base64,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",
@@ -1729,7 +1714,6 @@ function renderPlans() {
   `).join("");
 }
 
-// Explique la vraie cause d'un échec d'investissement (au lieu d'un « serveur injoignable » trompeur).
 function investFailText(cfErr, fsErr) {
   const code = e => e ? (String(e.code || "").replace(/^(functions|firestore)\//, "") || "inconnu") : "";
   const cc = code(cfErr), fc = code(fsErr);
@@ -1749,7 +1733,6 @@ function invest(i) {
   const myDep = state.deposits.filter(x => matchesUser(x, current) && x.status === "Validé");
   const depOk = myDep.reduce((s, x) => s + Number(x.amount || 0), 0);
   const spent = state.investments.filter(x => matchesUser(x, current) && !x.adminGranted && (String(x.status || "").startsWith("Actif") || x.status === "Supprimé")).reduce((s, x) => s + Number(x.price || 0), 0);
-  // l'argent déjà transféré vers le capital de jeu n'est plus disponible pour investir
   const available = Math.max(0, depOk - spent - Number(window.__vintoGameWallet?.totalStaked || 0));
   const MIN_INVEST = 3500; // investissement minimum (le dépôt, lui, peut être de 200 XOF pour jouer)
   if (depOk <= 0) {
@@ -1784,10 +1767,8 @@ function invest(i) {
       created: Date.now(),
       email: (current.email || "").toLowerCase()
     };
-    // Investissement direct (fiable). Les commissions de parrainage sont versées depuis le panneau admin.
     try {
       let synced = false, cfErr = null, fsErr = null;
-      // 1) Fonction serveur « createInvestment » (vérifie tout côté serveur)
       try {
         if (window.fbAuth && window.fbAuth.currentUser && typeof window.syncInvestmentToFirebase === "function") {
           await window.syncInvestmentToFirebase(inv);
@@ -1800,8 +1781,6 @@ function invest(i) {
         console.warn("createInvestment :", e && e.code, e && e.message, e);
         if (String((e && e.code) || "").replace("functions/", "") === "already-exists") synced = true; // déjà enregistré
       }
-      // 2) Seulement si la fonction serveur est ABSENTE ou ne répond pas (pas si elle a répondu « refusé ») :
-      //    écriture directe dans Firestore, que les règles Firestore acceptent ou refusent.
       const cfCode = String((cfErr && cfErr.code) || "").replace("functions/", "");
       const FN_DOWN = ["", "internal", "unavailable", "not-found", "deadline-exceeded", "unknown", "cancelled"];
       if (!synced && cfErr && FN_DOWN.indexOf(cfCode) !== -1 && typeof window.fbInvestDirect === "function") {
@@ -1809,7 +1788,6 @@ function invest(i) {
         catch (e) { fsErr = e; console.warn("Écriture directe Firestore :", e && e.code, e && e.message, e); }
       }
       if (!synced) throw new Error(investFailText(cfErr, fsErr));
-      // 3) Mise à jour locale (uniquement après confirmation du serveur)
       if (!inv.daily) inv.daily = p.daily;
       if (!inv.days) inv.days = p.days;
       if (!inv.price) inv.price = p.price;
@@ -1891,8 +1869,6 @@ function enter(user) {
   try { if (typeof window.vintoGamesOnLogin === "function") window.vintoGamesOnLogin(); } catch (e) { console.error("jeux", e); }
 }
 
-/* Handlers inscription/connexion/déconnexion gérés exclusivement par le module Firebase (évite ReferenceError) */
-
 let pendingDeposit = { country: "CI", phone: "", amount: 200, method: "Wave" };
 const WAVE_CI_LINK = "https://pay.wave.com/m/M_ci_M32Pfr2sR-WA/c/ci/";
 window.WAVE_CI_LINK = WAVE_CI_LINK;
@@ -1930,7 +1906,6 @@ function startDepositFlow() {
   document.getElementById("depositPhone").value = current.phone || "";
   document.getElementById("depositAmount").value = "200";
   document.getElementById("customDepositAmount").value = "";
-  // montant par défaut : dépôt minimum
   document.querySelectorAll(".dep-amt-btn").forEach(b => b.classList.toggle("selected", b.getAttribute("data-amt") === "200"));
   updateChosenDeposit(200);
   document.getElementById("customDepositWrap")?.classList.add("hidden");
@@ -1950,7 +1925,6 @@ function updateDepositCountryPayment() {
   if (methodSelect) methodSelect.disabled = false;
   const method = methodSelect?.value || pendingDeposit.method || "Wave";
   pendingDeposit.method = method;
-  // Tip step 1
   const tip = document.getElementById("foreignPayInfo");
   if (tip) {
     tip.textContent = country === "CI"
@@ -1967,7 +1941,6 @@ document.getElementById("depositMethod").addEventListener("change", function() {
 function getPayNumberForMethod(method) {
   const m = (method || "").toLowerCase();
   if (m.includes("orange")) return "0749045488";
-  // Wave et MTN : même numéro
   return "0596180495";
 }
 function getPayNumberDisplay(method) {
@@ -2023,7 +1996,6 @@ function nextDepositPhone() {
   if (custom && Number(custom) >= 200) amount = Number(custom);
   if (document.getElementById("depositAmount").value === "custom") amount = Number(custom);
   if (!Number.isInteger(amount) || amount < 200) {
-    // allow if selected from grid
     amount = Number(pendingDeposit.amount || 0);
   }
   if (!Number.isInteger(amount) || amount < 200) {
@@ -2035,7 +2007,6 @@ function nextDepositPhone() {
 }
 
 function nextDepositAmount() {
-  // compat: redirige vers choix montant
   showDepositStep("depositAmountModal");
 }
 function nextDepositConfirm() {
@@ -2227,7 +2198,6 @@ function loadImgElement(url) {
 }
 async function decodeProofImage(buf, type) {
   const blob = new Blob([buf], { type: type || "image/jpeg" });
-  // 1) décodeur moderne (gère aussi la rotation EXIF)
   if (typeof createImageBitmap === "function") {
     for (const opts of [{ imageOrientation: "from-image" }, undefined]) {
       try {
@@ -2236,14 +2206,12 @@ async function decodeProofImage(buf, type) {
       } catch (_) {}
     }
   }
-  // 2) <img> + lien mémoire
   let url = "";
   try {
     url = URL.createObjectURL(blob);
     const img = await loadImgElement(url);
     return { src: img, w: img.naturalWidth, h: img.naturalHeight, done() { try { URL.revokeObjectURL(url); } catch (_) {} } };
   } catch (_) { try { if (url) URL.revokeObjectURL(url); } catch (__) {} }
-  // 3) <img> + data: URL (certains navigateurs refusent les liens mémoire)
   try {
     const durl = await new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(String(r.result)); r.onerror = () => rej(new Error("lecture")); r.readAsDataURL(blob); });
     const img = await loadImgElement(durl);
@@ -2292,7 +2260,6 @@ async function compressProofImage(file) {
     if (last && last.size <= 700 * 1024) return last;
     throw new Error("Image trop lourde. Faites plutôt une capture d’écran du paiement.");
   }
-  // aucun décodeur n'a marché : on envoie l'original tel quel s'il est petit et d'un format courant
   if ((type === "image/jpeg" || type === "image/png" || type === "image/webp") && buf.byteLength <= 600 * 1024) {
     return new Blob([buf], { type });
   }
@@ -2313,14 +2280,10 @@ async function submitDepositProof(file) {
   if (!current) { toast("Connectez-vous avant de continuer."); return; }
   const okImg = file && (String(file.type || "").startsWith("image/") || /\.(jpe?g|png|webp|gif|bmp|heic)$/i.test(file.name || "") || !file.type);
   if (!okImg) { depositStatus("Ce fichier n’est pas une image. Choisissez la capture d’écran du paiement."); toast("Choisissez une image."); return; }
-  // La restauration de session Firebase peut finir après l'ouverture de l'écran.
-  // On vérifie/répare la session avant de bloquer l'envoi.
   const isAdminNow = (window.fbAuth?.currentUser?.email || "").toLowerCase() === String(window.ADMIN_EMAIL_FIREBASE || "").toLowerCase();
   let sessionReady = false;
   let sessionError = null;
   try {
-    // Les modules Firebase sont chargés de façon asynchrone : attendre leur pont
-    // au lieu de refuser immédiatement le clic si le module n'a pas fini de démarrer.
     const bridgeDeadline = Date.now() + 15000;
     while ((!window.ensureFirebaseClientReady || !window.syncDepositToFirebase ||
             !window.fbAuth) && Date.now() < bridgeDeadline) {
@@ -2352,8 +2315,6 @@ async function submitDepositProof(file) {
   try {
     depositStatus("Préparation de la capture…");
     const blob = await withTimeout(compressProofImage(file), 30000, "Lecture de l’image trop longue. Choisissez une autre capture.");
-    // Firestore uniquement : la capture compressée est encodée en data URL.
-    // La limite laisse une marge sous la taille maximale d’un document Firestore.
     depositStatus("Préparation de la preuve pour Firestore…");
     proofData = await withTimeout(blobToDataURL(blob), 30000, "Lecture de la capture trop longue. Réessayez.");
     if (proofData.length > 650000) {
@@ -2379,7 +2340,6 @@ async function submitDepositProof(file) {
     ref: "À vérifier par l’administrateur", status: "En attente", created: Date.now()
   };
   try {
-    // Enregistrer la demande et la preuve directement dans Firestore (sans Firebase Storage).
     await window.syncDepositToFirebase(baseRecord, proofData);
     state.deposits = state.deposits.filter(x => x.id !== depositId);
     state.deposits.push(baseRecord);
@@ -2405,20 +2365,17 @@ function closeDepositSuccess()
 
 document.getElementById("withdrawForm").addEventListener("submit", async e => {
   e.preventDefault();
+  if (window.__wdBusy) return;            // double appui : une seule demande
+  window.__wdBusy = true;
+  try { await submitWithdrawal(e); } finally { window.__wdBusy = false; }
+});
+async function submitWithdrawal(e) {
   if (!current) return;
   if (current.status === "Suspendu") {
     toast("Compte suspendu. Contactez le support Vinto.");
     return;
   }
-  // Règles de retrait :
-  //  - sans plan VIP actif : aucun retrait (dépôts et gains de jeu inclus)
-  //  - exception : argent envoyé par l'administrateur (retirable sans investir, limité à cet argent)
-  //  - plan VIP envoyé par l'administrateur : actif = retirable ; annulé ou supprimé = fini
-  const hasInvest = state.investments.some(x => matchesUser(x, current) && String(x.status || "").startsWith("Actif"));
-  const adminMoney = !!current.adminCreditUpdatedAt;
-  const adminPlanActive = state.investments.some(x => matchesUser(x, current) && x.adminGranted && String(x.status || "").startsWith("Actif"));
-  const hasDeposit = state.deposits.some(x => matchesUser(x, current) && x.status === "Validé" && x.source !== "transfer")
-    || !!current.hasValidatedDeposit || adminMoney || adminPlanActive;
+  const { hasInvest, adminMoney, hasDeposit } = withdrawRules();
   if (!hasDeposit) {
     toast("Aucun dépôt validé. Effectuez et validez un dépôt avant tout retrait.");
     showPage("deposit");
@@ -2429,8 +2386,8 @@ document.getElementById("withdrawForm").addEventListener("submit", async e => {
     showPage("invest");
     return;
   }
-  const amount = Number(document.getElementById("withdrawAmount").value);
-  if (amount < 1500) {
+  const amount = Math.floor(Number(document.getElementById("withdrawAmount").value));
+  if (!Number.isFinite(amount) || amount < 1500) {
     toast("Le retrait minimum est de 1 500 XOF.");
     return;
   }
@@ -2449,7 +2406,6 @@ document.getElementById("withdrawForm").addEventListener("submit", async e => {
   const gamesLoaded = await (window.ensureGameWallet ? window.ensureGameWallet(9000) : Promise.resolve(true));
   let earned = withdrawableBalance(true);
   if (!hasInvest) {
-    // sans plan actif : seulement l'argent envoyé par l'administrateur (jamais dépôts ni gains de jeu)
     const wdTotal = state.withdrawals.filter(x => matchesUser(x, current) && ["En attente", "Validé", "Payé"].includes(String(x.status || "")))
       .reduce((t, x) => t + Number(x.amount || 0), 0);
     earned = Math.min(earned, Math.max(0, Number(current.missionRewardBalance || 0) - wdTotal - myTransferredToDeposit()));
@@ -2459,8 +2415,6 @@ document.getElementById("withdrawForm").addEventListener("submit", async e => {
                       : "Solde disponible insuffisant. Tes gains de jeu n’ont pas pu être chargés (connexion lente) : réessaie dans un instant.");
     return;
   }
-  // Frais de retrait fixes : 18 % du montant demandé.
-  // Le solde réservé est le montant brut (amount) ; le client reçoit net.
   const fee = Math.round(amount * 0.18);
   const net = amount - fee;
   const withdrawal = {
@@ -2485,10 +2439,15 @@ document.getElementById("withdrawForm").addEventListener("submit", async e => {
     console.error("Retrait Firebase:", err);
     toast("Retrait non envoyé : " + (err.message || "connexion Firebase"));
   }
-});
+}
 
 document.getElementById("transferForm")?.addEventListener("submit", async e => {
   e.preventDefault();
+  if (window.__trfBusy) return;
+  window.__trfBusy = true;
+  try { await submitTransfer(e); } finally { window.__trfBusy = false; }
+});
+async function submitTransfer(e) {
   if (!current) return;
   if (current.status === "Suspendu" || current.status === "Banni") { toast("Compte suspendu. Contactez le support Vinto."); return; }
   const amount = Math.floor(Number(document.getElementById("transferAmount").value));
@@ -2502,7 +2461,6 @@ document.getElementById("transferForm")?.addEventListener("submit", async e => {
   }
   const btn = document.getElementById("transferBtn");
   if (btn) { btn.disabled = true; btn.textContent = "Transfert en cours…"; }
-  // requestId : empêche un double transfert si l'utilisateur clique deux fois
   const requestId = "t" + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
   try {
     const dep = await window.transferGainsToDeposit(amount, requestId);
@@ -2519,7 +2477,7 @@ document.getElementById("transferForm")?.addEventListener("submit", async e => {
   } finally {
     if (btn) { btn.disabled = false; btn.textContent = "Transférer vers mon dépôt"; }
   }
-});
+}
 
 document.getElementById("copyCode").addEventListener("click", async () => {
   const code = current?.code || "";
@@ -2540,9 +2498,6 @@ document.getElementById("copyRefLink")?.addEventListener("click", async () => {
   }
 });
 
-/* Admin: Firebase Auth uniquement. */
-
-/* ===== Tri « le plus récent en haut » ===== */
 function tsOf(x) {
   if (!x) return 0;
   const v = x.created != null ? x.created : (x.createdAt != null ? x.createdAt : x.date);
@@ -2552,7 +2507,6 @@ function tsOf(x) {
   return 0;
 }
 function byNewest(a, b) { return tsOf(b) - tsOf(a); }
-// un client remonte tout en haut dès qu'il s'inscrit ou fait un dépôt / retrait / investissement
 function userLastActivity(u) {
   let t = tsOf(u);
   for (const col of ["deposits", "withdrawals", "investments"]) {
@@ -2569,7 +2523,6 @@ function renderList(el, items, empty = "Aucun élément pour le moment.") {
 function renderAll() {
   renderPlans();
   if (!current) return;
-  // Détecte les changements de statut de retrait pendant la session connectée.
   const currentWithdrawals = state.withdrawals.filter(x => matchesUser(x, current));
   if (!window.__unitriKnownWithdrawalStatuses) {
     window.__unitriKnownWithdrawalStatuses = new Map(currentWithdrawals.map(x => [x.id, x.status]));
@@ -2595,18 +2548,26 @@ function renderAll() {
     country: r.country, status: r.status || "Actif", created: r.created
   }))).sort(byNewest);
 
-  const earned = myInv.reduce((s, x) => s + investmentEarnedAmount(x), 0)
-    + Number(current.missionRewardBalance || 0)
-    + Number(window.__vintoGameWallet?.gameGains || 0)
-    - myWith.filter(x => x.status === "Validé").reduce((s, x) => s + x.amount, 0)
-    - myTransferredToDeposit();
+  const earned = withdrawableBalance(true); // gains de plans + bonus + gains de jeu − retraits (en attente, validés, payés) − transferts
 
   document.getElementById("balance").textContent = money(Math.max(0, earned));
   const depOk = myDep.filter(x => x.status === "Validé").reduce((s, x) => s + x.amount, 0);
   const spent = myInv.filter(x => !x.adminGranted && (String(x.status || "").startsWith("Actif") || x.status === "Supprimé")).reduce((s, x) => s + Number(x.price || 0), 0);
   document.getElementById("depBalance").textContent = money(Math.max(0, depOk - spent - Number(window.__vintoGameWallet?.totalStaked || 0)));
   try { updateTransferAvail(); } catch (_) {}
-  document.getElementById("activeInvestments").textContent = myInv.filter(x => x.status.startsWith("Actif")).length;
+  try {
+    const wi = document.getElementById("withdrawInfo");
+    if (wi) {
+      const R = withdrawRules(), wl = window.__vintoGameWallet;
+      const bal = Math.max(0, Math.floor(withdrawableBalance(true))), ck = v => v ? "✅" : "❌";
+      let h = '<div style="font-size:16px;font-weight:800">Solde retirable : <span style="color:#ffd23f">' + money(bal) + '</span></div>' +
+        '<div class="small" style="margin-top:4px">dont gains de jeu : ' + (wl ? money(wl.gameGains) : "chargement…") + '</div>' +
+        '<div class="small" style="margin-top:6px">' + ck(R.hasDeposit) + ' Dépôt validé · ' + ck(R.hasInvest || R.adminMoney) + ' Plan VIP actif · ' + ck(bal >= 1500) + ' Minimum 1 500 XOF</div>';
+      if (!R.hasInvest && !R.adminMoney) h += '<div class="small" style="margin-top:8px;color:#ff8797">Tes gains (jeux compris) sont bien enregistrés, mais un plan VIP actif est obligatoire pour les retirer. <a href="#" onclick="showPage(\'invest\');return false" style="color:#ffd23f">Activer un plan →</a></div>';
+      wi.innerHTML = h;
+    }
+  } catch (_) {}
+  document.getElementById("activeInvestments").textContent = myInv.filter(x => String(x.status || "").startsWith("Actif")).length;
   document.getElementById("referrals").textContent = children.length;
   document.getElementById("myCode").textContent = current.code;
   const refLinkEl = document.getElementById("myRefLink");
@@ -2636,17 +2597,17 @@ function renderAll() {
   const tx = [
     ...myDep.map(x => ({name:(x.source === "transfer" ? "Transfert gains → dépôt" : "Demande de dépôt"), amount:(x.source === "transfer" ? -x.amount : x.amount), status:x.status, date:x.created})),
     ...myWith.map(x => ({name:"Retirer mes gains", amount:-x.amount, status:x.status, date:x.created})),
-    ...myInv.map(x => { const st = x.status; const ev = (st === "Annulé" || st === "Supprimé") ? (x.cancelledAt || x.deletedAt || x.created) : x.created; return {name: st === "Annulé" ? "Votre investissement « " + x.plan + " » de " + money(x.price) + " a été annulé — montant remboursé sur votre solde de dépôt" : st === "Supprimé" ? "Votre investissement « " + x.plan + " » de " + money(x.price) + " a été supprimé par l’administrateur" : "Plan " + x.plan, amount:-x.price, status:st, date:ev}; })
+    ...myInv.map(x => { const st = x.status; const ev = (st === "Annulé" || st === "Supprimé") ? (x.cancelledAt || x.deletedAt || x.created) : x.created; return {name: st === "Annulé" ? "Votre investissement « " + x.plan + " » de " + money(x.price) + " a été annulé — montant remboursé sur votre solde de dépôt" : st === "Supprimé" ? "Votre investissement « " + x.plan + " » de " + money(x.price) + " a été supprimé par l’administrateur" : "Plan " + x.plan + (x.adminGranted ? " (offert)" : ""), amount:(x.adminGranted ? 0 : -x.price), status:st, date:ev}; })
   ].sort((a,b) => b.date-a.date);
-  renderList("transactionHistory", tx.map(x => `<div class="transaction-row"><div><div class="tx-name">${escapeHtml(x.name)}</div><div class="tx-date">${new Date(x.date).toLocaleDateString("fr-FR")} • ${escapeHtml(x.status)}</div></div><div class="${x.amount > 0 ? "tx-positive" : "tx-negative"}">${x.amount > 0 ? "+" : ""}${money(x.amount)}</div></div>`), "Aucune transaction pour le moment.");
+  renderList("transactionHistory", tx.map(x => `<div class="transaction-row"><div><div class="tx-name">${escapeHtml(x.name)}</div><div class="tx-date">${new Date(x.date).toLocaleDateString("fr-FR")} • ${escapeHtml(x.status)}</div></div><div class="${x.amount >= 0 ? "tx-positive" : "tx-negative"}">${x.amount > 0 ? "+" : ""}${money(x.amount)}</div></div>`), "Aucune transaction pour le moment.");
 
   renderList("myDeposits", myDep.map(x => `
     <div class="item">
       <div>
-        <b>${money(x.amount)} • ${x.method}</b>
+        <b>${money(x.amount)} • ${escapeHtml(x.method)}</b>
         <div class="small">Réf. ${escapeHtml(x.ref)} • ${new Date(x.created).toLocaleString("fr-FR")}</div>
       </div>
-      <span class="badge">${x.status}</span>
+      <span class="badge">${escapeHtml(x.status)}</span>
     </div>
   `));
 
@@ -2654,9 +2615,9 @@ function renderAll() {
     <div class="item">
       <div>
         <b>${money(x.amount)} • net ${money(x.net)}</b>
-        <div class="small">${x.method} • frais ${money(x.fee)} • ${escapeHtml(x.phone)}</div>
+        <div class="small">${escapeHtml(x.method)} • frais ${money(x.fee)} • ${escapeHtml(x.phone)}</div>
       </div>
-      <span class="badge">${x.status}</span>
+      <span class="badge">${escapeHtml(x.status)}</span>
     </div>
   `));
 
@@ -2670,7 +2631,7 @@ function renderAll() {
         <div class="small" style="color:#fff;font-weight:700">${money(x.price)} • ${money(x.daily)}/jour • ${paidDays}/${x.days} j crédités</div>
         <div class="small" style="color:#c77dff;font-weight:800">Gains reçus : ${money(gained)} · prochain crédit 07h00</div>
       </div>
-      <span class="badge" style="text-transform:uppercase;font-weight:900">${x.status}</span>
+      <span class="badge" style="text-transform:uppercase;font-weight:900">${escapeHtml(x.status)}</span>
     </div>
   `;
   }));
@@ -2683,7 +2644,7 @@ function renderAll() {
         <div class="small">Code ${escapeHtml(u.code || "")} • ${COUNTRIES[u.country] || u.country || ""}${u.created ? " • " + new Date(u.created).toLocaleDateString("fr-FR") : ""}</div>
         <div class="small" style="color:#c77dff;font-weight:700">${(() => { const cm = (window.__myCommissions || []).find(c => c.childUid === u.id); const rr = (window.__myReferrals || []).find(r => r.childUid === u.id); const inv = !!(cm || (rr && rr.hasInvestment) || u.hasInvestment); return (inv ? "✅ " + ((cm && (cm.planName || cm.plan)) || "Plan") + " : a investi " + (cm && cm.basePrice ? money(cm.basePrice) : "") : "⏳ Investissement pas encore effectué") + "<br>" + (cm ? "Bonus reçu : " + money(cm.amount) + " ✓" : (inv ? "Bonus : en attente de validation par l’administrateur" : "Bonus : en attente du 1er investissement")); })()}</div>
       </div>
-      <span class="badge">${u.status}</span>
+      <span class="badge">${escapeHtml(u.status)}</span>
     </div>
   `));
   try {
@@ -2724,14 +2685,14 @@ function renderAdmin() {
     return `
       <div class="item">
         <div>
-          <b>${money(x.amount)} • ${x.method}</b>
-          <div class="small">${escapeHtml(u?.email || "Client")} • Tél. ${escapeHtml(x.phone || "—")} • Réf. ${escapeHtml(x.ref || "—")} ${x.proofUrl ? `<br><a href="${escapeHtml(x.proofUrl)}" target="_blank" rel="noopener noreferrer">Voir la preuve de paiement ↗</a>` : (x.proof && String(x.proof).startsWith("data:image/") ? `<br><img src="${x.proof}" alt="Preuve de paiement" style="display:block;max-width:220px;max-height:180px;margin-top:8px;border-radius:8px;cursor:zoom-in" onclick="const z=this.dataset.z==='1';this.dataset.z=z?'0':'1';this.style.maxWidth=z?'220px':'100%';this.style.maxHeight=z?'180px':'none'">` : `• ${escapeHtml(x.proof || "Sans preuve")}`)}</div>
+          <b>${money(x.amount)} • ${escapeHtml(x.method)}</b>
+          <div class="small">${escapeHtml(u?.email || "Client")} • Tél. ${escapeHtml(x.phone || "—")} • Réf. ${escapeHtml(x.ref || "—")} ${x.proofUrl ? `<br><a href="${escapeHtml(x.proofUrl)}" target="_blank" rel="noopener noreferrer">Voir la preuve de paiement ↗</a>` : (x.proof && String(x.proof).startsWith("data:image/") ? `<br><img src="${escapeHtml(x.proof)}" alt="Preuve de paiement" style="display:block;max-width:220px;max-height:180px;margin-top:8px;border-radius:8px;cursor:zoom-in" onclick="const z=this.dataset.z==='1';this.dataset.z=z?'0':'1';this.style.maxWidth=z?'220px':'100%';this.style.maxHeight=z?'180px':'none'">` : `• ${escapeHtml(x.proof || "Sans preuve")}`)}</div>
         </div>
         <div class="actions">
-          <span class="badge">${x.status}</span>
+          <span class="badge">${escapeHtml(x.status)}</span>
           ${x.status === "En attente" ? `
-            <button class="success" onclick="review('deposit','${x.id}',true)">Valider</button>
-            <button class="danger" onclick="review('deposit','${x.id}',false)">Refuser</button>
+            <button class="success" onclick="review('deposit','${jid(x.id)}',true)">Valider</button>
+            <button class="danger" onclick="review('deposit','${jid(x.id)}',false)">Refuser</button>
           ` : ""}
         </div>
       </div>
@@ -2751,10 +2712,10 @@ function renderAdmin() {
           ${pending ? `<br>Gains transférables : <b style="color:${ok ? "#2ecc71" : "#ff6b6b"}">${money(Math.max(0, avail))}</b>${ok ? "" : " — demande supérieure au solde !"}` : ""}</div>
         </div>
         <div class="actions">
-          <span class="badge">${x.status}</span>
+          <span class="badge">${escapeHtml(x.status)}</span>
           ${pending ? `
-            <button class="success" onclick="review('deposit','${x.id}',true)">Valider</button>
-            <button class="danger" onclick="review('deposit','${x.id}',false)">Refuser</button>
+            <button class="success" onclick="review('deposit','${jid(x.id)}',true)">Valider</button>
+            <button class="danger" onclick="review('deposit','${jid(x.id)}',false)">Refuser</button>
           ` : ""}
         </div>
       </div>
@@ -2767,20 +2728,19 @@ function renderAdmin() {
       <div class="item">
         <div>
           <b>${money(x.amount)} • net ${money(x.net)}</b>
-          <div class="small">${escapeHtml(u?.email || "Client")} • ${x.method} • ${escapeHtml(x.phone)}</div>
+          <div class="small">${escapeHtml(u?.email || "Client")} • ${escapeHtml(x.method)} • ${escapeHtml(x.phone)}</div>
         </div>
         <div class="actions">
-          <span class="badge">${x.status}</span>
+          <span class="badge">${escapeHtml(x.status)}</span>
           ${x.status === "En attente" ? `
-            <button class="success" onclick="review('withdrawal','${x.id}',true)">Valider</button>
-            <button class="danger" onclick="review('withdrawal','${x.id}',false)">Refuser</button>
+            <button class="success" onclick="review('withdrawal','${jid(x.id)}',true)">Valider</button>
+            <button class="danger" onclick="review('withdrawal','${jid(x.id)}',false)">Refuser</button>
           ` : ""}
         </div>
       </div>
     `;
   }), "Aucune demande de retrait.");
 
-  // ===== Clients compact (lisible mobile) =====
   const usersEl = document.getElementById("adminUsers");
   if (usersEl) {
     if (!state.users.length) {
@@ -2803,16 +2763,16 @@ function renderAdmin() {
         const myAmount = activeInvs.reduce((s, inv) => s + Number(inv.price || 0), 0);
         const statusClass = u.status === "Actif" ? "badge-actif" : (u.status === "Banni" ? "badge-banni" : "badge-suspendu");
         const statusBtns = u.status === "Banni"
-          ? `<button class="secondary" onclick="toggleUser('${uid}')">Réactiver</button>`
-          : `<button class="secondary" onclick="toggleUser('${uid}')">${u.status === "Actif" ? "Suspendre" : "Réactiver"}</button>
-             <button class="danger" onclick="banUser('${uid}')">Bannir</button>`;
+          ? `<button class="secondary" onclick="toggleUser('${jid(uid)}')">Réactiver</button>`
+          : `<button class="secondary" onclick="toggleUser('${jid(uid)}')">${u.status === "Actif" ? "Suspendre" : "Réactiver"}</button>
+             <button class="danger" onclick="banUser('${jid(uid)}')">Bannir</button>`;
         const invLines = activeInvs.length
           ? activeInvs.map(inv => `
               <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-top:4px;padding:6px 8px;background:#120e08;border-radius:8px;border:1px solid #3a3018">
                 <span style="font-size:11px">${escapeHtml(inv.plan || "?")} · ${money(inv.price)}</span>
                 <span style="display:flex;gap:4px">
-                  <button class="secondary" style="padding:4px 8px;font-size:10px;min-height:26px" onclick="adminCancelInvestment('${inv.id}')">Annuler</button>
-                  <button class="danger" style="padding:4px 8px;font-size:10px;min-height:26px" onclick="adminDeleteInvestment('${inv.id}')">Effacer</button>
+                  <button class="secondary" style="padding:4px 8px;font-size:10px;min-height:26px" onclick="adminCancelInvestment('${jid(inv.id)}')">Annuler</button>
+                  <button class="danger" style="padding:4px 8px;font-size:10px;min-height:26px" onclick="adminDeleteInvestment('${jid(inv.id)}')">Effacer</button>
                 </span>
               </div>`).join("")
           : `<div style="font-size:11px;color:#a89878;margin-top:4px">Aucun plan VIP actif</div>`;
@@ -2838,16 +2798,15 @@ function renderAdmin() {
             </div>
             <div class="ac-actions">
               ${statusBtns}
-              <button class="success" onclick="adminCreditMember('${uid}')">💰 Envoyer argent</button>
-              <button class="secondary" onclick="adminAssignVip('${uid}')">👑 Envoyer plan VIP</button>
-              <button class="danger" onclick="adminResetBalances('${uid}')">🧹 Effacer les soldes</button>
+              <button class="success" onclick="adminCreditMember('${jid(uid)}')">💰 Envoyer argent</button>
+              <button class="secondary" onclick="adminAssignVip('${jid(uid)}')">👑 Envoyer plan VIP</button>
+              <button class="danger" onclick="adminResetBalances('${jid(uid)}')">🧹 Effacer les soldes</button>
             </div>
           </div>`;
       }).join("");
     }
   }
 
-  // ===== Liste globale investissements =====
   renderList("adminInvestments", state.investments.slice().sort((a, b) => (b.created || 0) - (a.created || 0)).map(x => {
     const u = userById(x.userId);
     const isActive = String(x.status || "").startsWith("Actif");
@@ -2858,8 +2817,8 @@ function renderAdmin() {
           <div class="small">${escapeHtml(u?.email || "Client")} · ${x.days || "?"} j · ${money((x.daily || 0) * (x.days || 0))} gains
             ${x.created ? " · " + new Date(x.created).toLocaleDateString("fr-FR") : ""}</div>
           <div class="admin-inv-actions">
-            ${isActive ? `<button class="secondary" onclick="adminCancelInvestment('${x.id}')">Annuler (solde retourné)</button>` : ""}
-            <button class="danger" onclick="adminDeleteInvestment('${x.id}')">Supprimer définitivement</button>
+            ${isActive ? `<button class="secondary" onclick="adminCancelInvestment('${jid(x.id)}')">Annuler (solde retourné)</button>` : ""}
+            <button class="danger" onclick="adminDeleteInvestment('${jid(x.id)}')">Supprimer définitivement</button>
           </div>
         </div>
         <span class="badge ${isActive ? "badge-actif" : ""}">${escapeHtml(x.status || "—")}</span>
@@ -2868,7 +2827,6 @@ function renderAdmin() {
   }), "Aucun investissement.");
 }
 
-// ===== Recherche dans la liste des clients =====
 window.filterAdminUsers = function(q) {
   q = String(q || "").trim().toLowerCase();
   document.querySelectorAll("#adminUsers .admin-client-card").forEach(card => {
@@ -2876,7 +2834,6 @@ window.filterAdminUsers = function(q) {
   });
 };
 
-// ===== Fenêtre admin : Envoyer argent / Envoyer plan VIP (membre déjà choisi) =====
 function adminGuardOk() {
   if (!adminMode || !window.isFirebaseReady?.() || !window.fbAuth?.currentUser ||
       (window.fbAuth.currentUser.email || "").toLowerCase() !== (window.ADMIN_EMAIL_FIREBASE || "")) {
@@ -3008,7 +2965,6 @@ window.adminActionSubmit = async function() {
     } finally { btn.disabled = false; }
     return;
   }
-  // mode VIP
   const i = adminActionState.planIndex;
   const p = PLANS[i];
   if (!p) { adminResultPopup(false, "Plan non choisi", "Choisissez d’abord le montant du plan VIP."); return; }
@@ -3039,7 +2995,6 @@ window.adminActionSubmit = async function() {
   } finally { btn.disabled = false; }
 };
 
-// ===== Menu admin : rechercher un client par Gmail et lui envoyer de l'argent =====
 let asmMember = null;
 window.asmSearch = function(q) {
   q = String(q || "").trim().toLowerCase();
@@ -3055,7 +3010,7 @@ window.asmSearch = function(q) {
   }
   box.innerHTML = found.map(u => {
     const uid = String(u.uid || u.id);
-    return `<button type="button" onclick="asmPick('${uid}')" style="text-align:left;width:100%;padding:16px;border-radius:16px;border:2px solid #5a4620;background:#1a140a;color:#fff;cursor:pointer">
+    return `<button type="button" onclick="asmPick('${jid(uid)}')" style="text-align:left;width:100%;padding:16px;border-radius:16px;border:2px solid #5a4620;background:#1a140a;color:#fff;cursor:pointer">
       <div style="font-size:21px;font-weight:900;word-break:break-all">${escapeHtml(u.email || "—")}</div>
       <div style="font-size:15px;color:#c77dff;margin-top:4px">${escapeHtml(u.phone || "")} ${COUNTRIES[u.country] || u.country || ""} · Solde bonus : ${money(Number(u.missionRewardBalance || 0))}</div>
     </button>`;
@@ -3097,10 +3052,8 @@ window.asmSendVip = async function() {
   if (!asmMember) { fbToast("Choisissez d’abord un client."); return; }
   const uid = String(asmMember.uid || asmMember.id);
   if (window.asmPlanIndex == null) { fbToast("Choisissez un plan VIP."); return; }
-  // Réutilise la logique existante d’attribution VIP admin
   if (typeof adminAssignVip === "function") {
     adminAssignVip(uid);
-    // Pré-sélectionner le plan dans la modale
     setTimeout(() => {
       try {
         if (typeof adminActionPickPlan === "function") adminActionPickPlan(window.asmPlanIndex);
@@ -3156,7 +3109,6 @@ window.asmSend = async function() {
 };
 
 function review(type, itemId, approved) {
-  // Délègue à la version Firebase (module) si disponible
   if (typeof window.review === "function" && window.review !== review) {
     return window.review(type, itemId, approved);
   }
@@ -3232,7 +3184,6 @@ async function adminDeleteInvestment(invId) {
 async function adminLogout() {
   try {
     if (window.fbAuth && window.fbAuth.currentUser) {
-      // handled in module if available
     }
   } catch (_) {}
   current = null;
@@ -3251,13 +3202,11 @@ async function adminLogout() {
   if (panel) panel.classList.add("hidden");
   switchAuth("login");
   toast("Déconnexion administrateur effectuée.");
-  // Firebase signOut via module hook
   if (typeof window.firebaseAdminLogout === "function") {
     window.firebaseAdminLogout();
   }
 }
 
-/* ===== FAQ accordion + chips ===== */
 document.addEventListener("click", (e) => {
   const q = e.target.closest(".faq-q");
   if (q) {
@@ -3279,7 +3228,6 @@ document.addEventListener("click", (e) => {
   }
 });
 
-/* ===== Member level from active plans ===== */
 function updateMemberLevel() {
   if (!current) return;
   const n = state.investments.filter(x => matchesUser(x, current) && String(x.status || "").startsWith("Actif")).length;
@@ -3298,9 +3246,7 @@ function updateMemberLevel() {
 }
 
 const _renderAllOrig = typeof renderAll === "function" ? renderAll : null;
-// Patch renderAll to also update level — we wrap after definition by reassigning later
 
-/* ===== Toast variants ===== */
 function toastOk(msg) {
   const t = document.getElementById("toast");
   if (!t) return;
@@ -3318,7 +3264,6 @@ function toastErr(msg) {
   setTimeout(() => { t.style.display = "none"; t.className = ""; }, 3500);
 }
 
-/* ===== Session timer ===== */
 let sessionStart = Date.now();
 setInterval(() => {
   const el = document.getElementById("sessionTimer");
@@ -3328,8 +3273,6 @@ setInterval(() => {
   el.textContent = "Session " + String(m).padStart(2,"0") + ":" + String(sec).padStart(2,"0");
 }, 1000);
 
-/* ===== Plan comparison helper ===== */
-// Init
 try {
   applyReferralFromUrl();
 } catch (_) {}
@@ -3358,7 +3301,6 @@ function applyReferralFromUrl() {
     regRef.readOnly = true;
   }
   let parentPhone = telParam;
-  // Cherche le parrain en local (même appareil) si le téléphone n'est pas dans l'URL
   if (!parentPhone && refParam && typeof state !== "undefined" && state.users) {
     const parent = state.users.find(u => (u.code || "").toUpperCase() === refParam.toUpperCase());
     if (parent && parent.phone) parentPhone = parent.phone;
@@ -3374,7 +3316,6 @@ function applyReferralFromUrl() {
       box.classList.add("hidden");
     }
   }
-  // Met à jour aussi si l'utilisateur tape un code manuellement
   if (regRef && !regRef._unitriRefBound) {
     regRef._unitriRefBound = true;
     regRef.addEventListener("input", function () {
@@ -3393,7 +3334,6 @@ function applyReferralFromUrl() {
   }
 }
 
-/* ===== ANIMATIONS JS ===== */
 window.addEventListener("load", () => setTimeout(() => document.getElementById("splash").classList.add("done"), 1300));
 
 function topProgress() {
@@ -3414,23 +3354,25 @@ function staggerGrids() {
 new MutationObserver(staggerGrids).observe(document.body, { childList: true, subtree: true });
 
 function countUp(el, to) {
-  const from = Number(el.dataset.v || 0);
-  if (from === to) return;
-  el.dataset.v = to;
+  const tok = (el._cuTok = (el._cuTok || 0) + 1);
+  const from = typeof el._cur === "number" ? el._cur : 0;
+  if (from === to) { el._cur = to; el._own = null; return; }
   const t0 = performance.now(), dur = 900;
   (function tick(t) {
-    const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3);
-    el.textContent = money(from + (to - from) * e);
+    if (el._cuTok !== tok) return;
+    const k = Math.min(1, Math.max(0, (t - t0) / dur)), e = 1 - Math.pow(1 - k, 3);
+    el._cur = k < 1 ? from + (to - from) * e : to;
+    el._own = money(el._cur);
+    el.textContent = el._own;
     if (k < 1) requestAnimationFrame(tick);
   })(t0);
+  setTimeout(() => { if (el._cuTok === tok && el._cur !== to) { el._cur = to; el._own = money(to); el.textContent = el._own; } }, dur + 150);
 }
 ["balance", "depBalance"].forEach(idn => {
   const el = document.getElementById(idn);
   new MutationObserver(() => {
-    if (el.dataset.busy) return;
-    const n = parseInt(el.textContent.replace(/\D/g, "")) || 0;
-    el.dataset.busy = "1"; countUp(el, n);
-    setTimeout(() => delete el.dataset.busy, 950);
+    if (el._own != null && el.textContent === el._own) return; // c'est notre propre animation
+    countUp(el, parseInt(el.textContent.replace(/\D/g, "")) || 0);
   }).observe(el, { childList: true });
 });
 
@@ -3528,7 +3470,6 @@ window.syncInvestmentToFirebase = async function(record) {
       created: record.created || Date.now(),
       email: (auth.currentUser.email||"").toLowerCase()
     };
-    // create (sans merge) pour respecter hasOnly des règles
     const result = await createInvestmentCallable(payload);
     return { ...payload, ...(result.data || {}) };
   } catch(e) {
@@ -3536,8 +3477,6 @@ window.syncInvestmentToFirebase = async function(record) {
     throw e;
   }
 };
-// Secours si la fonction serveur « createInvestment » est absente ou injoignable :
-// écriture directe dans Firestore. Ce sont les RÈGLES FIRESTORE qui acceptent ou refusent (catalogue exact, pour soi-même).
 window.fbInvestDirect = async function(record) {
   if (!auth.currentUser || adminMode) throw Object.assign(new Error("Session membre requise."), { code: "no-session" });
   const payload = {
@@ -3561,7 +3500,6 @@ window.fbInvestDirect = async function(record) {
       new Promise((_, rej) => setTimeout(() => rej(Object.assign(new Error("Pas de réponse de Firebase."), { code: "unavailable" })), 15000))
     ]);
   } catch (e) {
-    // déjà créé par la fonction serveur (réponse perdue) ? alors c'est bon
     try { const s = await getDoc(ref); if (s.exists()) return payload; } catch (_) {}
     throw e;
   }
@@ -3610,12 +3548,10 @@ const ADMIN_EMAIL_FIREBASE = "msourabi610@gmail.com";
 const collections = ["profiles", "deposits", "withdrawals", "investments"];
 let firebaseReady = false;
 let adminMode = false;
-// Ponts vers les scripts classiques : "auth" y désigne la section HTML #auth, pas Firebase.
 window.fbAuth = auth;
 window.ADMIN_EMAIL_FIREBASE = ADMIN_EMAIL_FIREBASE;
 window.isFirebaseReady = () => firebaseReady;
 window.resetFirebaseReady = () => { firebaseReady = false; };
-// ===== Méthode REST Firestore : fiable même quand le SDK reste bloqué (WebView, réseau lent) =====
 const FS_BASE = "https://firestore.googleapis.com/v1/projects/" + firebaseConfig.projectId + "/databases/(default)/documents";
 function withTimeoutM(promise, ms, message) {
   return new Promise((resolve, reject) => {
@@ -3694,6 +3630,19 @@ function fbToast(msg) {
   if (typeof window.toast === "function") window.toast(msg);
   else alert(msg);
 }
+window.fbToast = fbToast;
+window.refreshAdminDeposits = async function() {
+  try {
+    if (!auth.currentUser || (auth.currentUser.email || "").toLowerCase() !== ADMIN_EMAIL_FIREBASE) throw new Error("Session administrateur requise.");
+    const snap = await getDocs(collection(db, "deposits"));
+    state.deposits = snap.docs.map(d => ({ ...d.data(), id: d.id }));
+    renderAll(); renderAdmin();
+    fbToast("Liste des dépôts actualisée.");
+  } catch (e) {
+    console.error("Actualisation dépôts:", e);
+    fbToast("Impossible de charger les dépôts. Vérifiez les règles Firestore.");
+  }
+};
 function profileFromForm(uid, email) {
   const refCode = document.getElementById("regRef").value.trim().toUpperCase();
   return {
@@ -3751,7 +3700,6 @@ window.loadMyReferrals = async function () {
       const cs = await getDocs(query(collection(db, "commissions"), where("parentUid", "==", auth.currentUser.uid)));
       window.__myCommissions = cs.docs.map(d => ({ ...d.data(), id: d.id }));
     } catch (_) { window.__myCommissions = []; }
-    // Enrichir chaque filleul avec hasInvestment si le profil est lisible
     try {
       const refs = window.__myReferrals || [];
       await Promise.all(refs.slice(0, 40).map(async (r) => {
@@ -3774,10 +3722,6 @@ window.loadMyReferrals = async function () {
 function safeProfile(data, uid) {
   return { ...data, id: uid, uid, pass: undefined };
 }
-// ===== Remise à zéro : refuser les anciens comptes effacés =====
-// Firebase Authentication garde un compte même quand l'admin efface ses données (impossible de
-// le supprimer sans serveur). Le bouton « Effacer tous les anciens membres » enregistre donc
-// la date de remise à zéro ; un compte créé AVANT cette date et sans profil est refusé.
 async function getResetMs() {
   try {
     const sn = await getDoc(doc(db, "platformSettings", "membership"));
@@ -3813,10 +3757,8 @@ async function handleDeletedAccount(user) {
   document.getElementById("bottomNav").classList.add("hidden");
   document.getElementById("sessionPill").textContent = "Vinto";
   try { switchAuth("register"); } catch (_) {}
-  fbToast("Ce compte a été supprimé par l’administrateur. Pour revenir sur Vinto, inscris-toi à nouveau.");
+  fbToast("Compte introuvable : ton ancien compte a été supprimé. Inscris-toi d’abord (« Créer un compte »).");
 }
-// Inscription avec un e-mail dont le compte existe encore dans Authentication mais dont les données ont
-// été effacées : si le mot de passe est le bon, le compte est « repris » comme une nouvelle inscription.
 async function reclaimDeletedAccount(email, pass) {
   window.__vintoReclaim = true;
   let cred;
@@ -3840,7 +3782,6 @@ async function reclaimDeletedAccount(email, pass) {
 async function loadOwnData(user) {
   const uid = user.uid;
   const resetMs = await getResetMs();   // 0 = aucune remise à zéro
-  // données locales (téléphone) antérieures à la remise à zéro : ignorées
   const fresh = (list) => (list || []).filter(x => !resetMs || Number((x && x.created) || 0) > resetMs);
   try {
     const lockSnap = await getDoc(doc(db, "platformSettings", "vipPlans"));
@@ -3913,10 +3854,7 @@ async function loadOwnData(user) {
   document.getElementById("welcomeMessage").textContent = `Heureux de vous revoir ${welcomeName} ! Votre espace Vinto est prêt. Consultez vos opérations et découvrez les fonctionnalités disponibles. Prenez le temps de vérifier les conditions et les risques avant toute opération.`;
   document.getElementById("welcomeModal").style.display = "flex";
 }
-// Garantit que la session Firebase du membre est prête avant un envoi.
 window.ensureFirebaseClientReady = async function() {
-  // Firebase peut encore restaurer la session persistante au moment du clic.
-  // authStateReady() attend la fin de cette restauration avant de lire currentUser.
   try {
     if (typeof auth.authStateReady === "function") {
       await auth.authStateReady();
@@ -3933,14 +3871,11 @@ window.ensureFirebaseClientReady = async function() {
     throw new Error("Connectez-vous avec un compte membre pour envoyer une demande de dépôt.");
   }
 
-  // Ne pas se fier uniquement au drapeau firebaseReady : il peut être faux
-  // pendant que le rappel onAuthStateChanged termine le chargement du profil.
   const sameUser = current && String(current.uid || current.id) === String(user.uid);
   if (!firebaseReady || !sameUser) {
     await loadOwnData(user);
   }
 
-  // Vérification finale : la session n'a pas changé pendant le chargement.
   if (!auth.currentUser || auth.currentUser.uid !== user.uid ||
       !firebaseReady || adminMode ||
       !current || String(current.uid || current.id) !== String(user.uid)) {
@@ -3997,7 +3932,6 @@ async function loadAdminData() {
     fbToast("Chargement partiel : " + errors.join(" | ") + ". Vérifiez les règles Firestore.");
   }
 }
-// ===== Commissions de parrainage : niveau 1, 20 %, UNE SEULE FOIS par filleul =====
 function computeCommissionRows(users, refs, paidIds, investments, plans) {
   const refByChild = new Map(refs.map(r => [String(r.childUid || r.id), r]));
   const byCode = new Map(users.map(u => [String(u.code || "").toUpperCase(), u]));
@@ -4045,8 +3979,6 @@ window.adminResetPlatform = async function() {
   ];
   const done = {}; const problems = [];
   try {
-    // Repère de remise à zéro (heure du serveur Firebase) : les anciens comptes Authentication
-    // qui n'ont plus de profil sont refusés à la connexion et doivent se réinscrire.
     say("Enregistrement de la remise à zéro…");
     try {
       await withTimeoutM(setDoc(doc(db, "platformSettings", "membership"),
@@ -4074,7 +4006,6 @@ window.adminResetPlatform = async function() {
           "\nPublie d’abord les règles Firestore Vinto à jour (fichier firestore_vinto.rules), puis relance.");
       return;
     }
-    // la copie locale de l'admin est vidée aussi, pour qu'une sauvegarde ne ré-écrive jamais les anciens membres
     try {
       state.users = state.users.filter(u => (u.uid || u.id) === adminUid);
       state.deposits = []; state.withdrawals = []; state.investments = [];
@@ -4090,45 +4021,17 @@ window.adminResetPlatform = async function() {
       say("⚠️ Les membres sont effacés, mais pas les jeux : " + problems[0] + "\nRelance le bouton pour réessayer.");
       return;
     }
-    // Comptes de connexion Firebase : supprimés par le serveur Supabase (clé Firebase gardée en secret là-bas)
-    say("Suppression des comptes de connexion Firebase…");
-    let authRes = null, authErr = "";
-    try {
-      if (typeof window.vintoAdminDeleteAuthUsers !== "function") throw new Error("Service Supabase indisponible.");
-      authRes = await window.vintoAdminDeleteAuthUsers();
-    } catch (e) { authErr = e && e.message ? e.message : "erreur"; }
     input.value = "";
     say("✅ Nouvelle plateforme prête.\n" +
         (done.profiles || 0) + " membre(s), " + (done.deposits || 0) + " dépôt(s), " + (done.withdrawals || 0) + " retrait(s), " +
         (done.investments || 0) + " plan(s) effacés" + (games ? ", " + (games.wallets || 0) + " portefeuille(s) de jeu et " + (games.ledgerLines || 0) + " lignes d’historique de jeu" : "") + ".\n" +
-        (authRes
-          ? authRes.deleted + " compte(s) de connexion supprimé(s) : les anciens membres doivent se réinscrire (même e-mail possible, mot de passe au choix)." +
-            (authRes.errors && authRes.errors.length ? "\n⚠️ " + authRes.errors.join(" ; ") : "")
-          : "⚠️ Comptes de connexion Firebase NON supprimés : " + authErr +
-            "\nEn attendant, les anciens membres sont refusés à la connexion et renvoyés vers l’inscription (pour se réinscrire avec le même e-mail, ils doivent retaper leur ancien mot de passe)." +
-            "\nPour les supprimer vraiment : ajoute la clé Firebase dans Supabase, puis relance ce bouton."));
+        "Dernière étape : Firebase Console → Authentication → Utilisateurs → coche les anciens comptes (pas le tien) → Supprimer. Ensuite ils ne peuvent plus se connecter (« Compte introuvable ») : ils doivent s’inscrire d’abord.\nTant que ce n’est pas fait, ils sont déjà refusés à la connexion et renvoyés vers l’inscription.");
     fbToast("Nouvelle plateforme prête.");
   } catch (e) {
     console.error("adminResetPlatform:", e);
     say("Erreur : " + (e && e.message ? e.message : "inconnue"));
   } finally {
     window.__resetBusy = false; if (btn) btn.disabled = false;
-  }
-};
-window.adminCheckAuthKey = async function() {
-  const st = document.getElementById("resetPlatformStatus");
-  const say = (t) => { if (st) st.textContent = t; };
-  if (!adminMode || !auth.currentUser || (auth.currentUser.email || "").toLowerCase() !== ADMIN_EMAIL_FIREBASE) {
-    fbToast("Accès administrateur Firebase requis."); return;
-  }
-  say("Vérification de la clé Firebase…");
-  try {
-    if (typeof window.vintoAdminAuthCheck !== "function") throw new Error("Service Supabase indisponible.");
-    const r = await window.vintoAdminAuthCheck();
-    say("✅ Clé Firebase OK : " + (r.total || 0) + " compte(s) de connexion trouvé(s), " + (r.toDelete || 0) +
-        " seraient supprimés (le tien est gardé). Rien n’a été supprimé.");
-  } catch (e) {
-    say("⚠️ " + (e && e.message ? e.message : "Vérification impossible.") + "\nRien n’a été supprimé.");
   }
 };
 window.adminCommissionsPreview = async function() {
@@ -4207,8 +4110,6 @@ window.persistVipPlanLocks = async function(locks) {
     locks: { ...locks }, updatedAt: Date.now(), updatedBy: auth.currentUser.uid
   }, { merge: true });
 };
-// Champs de profil gérés par le serveur / l'admin : le client ne doit jamais les réécrire
-// (sinon une copie locale périmée efface le parrain, une commission ou un statut).
 const SERVER_OWNED_PROFILE_FIELDS = ["parentId","status","hasValidatedDeposit","hasInvestment",
   "missionRewardBalance","missionLevel","missionQualifiedCount","adminCreditUpdatedAt",
   "vipPlan","vipActive","vipAssignedByAdmin","vipAssignedAt","registrationBonus","registrationBonusGranted"];
@@ -4253,7 +4154,6 @@ async function persistCurrentState() {
     for (const row of ownRows) {
       const rowRef = doc(db, col, row.id);
       const existing = await getDoc(rowRef);
-      // Les clients peuvent créer leurs demandes, mais pas modifier leur statut après création.
       if (existing.exists()) continue;
       const payload = { ...row, userId: uid };
       delete payload.proof;
@@ -4274,34 +4174,27 @@ window.save = function() {
   }
 };
 
-// Le rattachement du parrain est effectué côté serveur à partir du code d’invitation.
 window.refreshMissionProgress = async function() {
   const countEl = document.getElementById("missionCount");
   const fill = document.getElementById("missionProgressFill");
   const details = document.getElementById("missionDetails");
   if (!current || !countEl) return;
   try {
-    // Niveau de mission (1, 2, 3...) : objectif et gain doublent à chaque niveau
     let level = Number(current.missionLevel || 1);
     if (level < 1) level = 1;
     const target = missionTarget(level);
     const reward = missionReward(level);
 
-    // Compte des filleuls ayant un plan VIP actif.
-    // Les membres n'ont que leur propre profil dans state.users : on s'appuie sur
-    // __myReferrals (+ commissions + hasInvestment profil filleul si lisible).
     let qualified = 0;
     const qualifiedUids = new Set();
     try {
       const uid = uidOf(current);
-      // 1) Filleuls locaux (admin / état complet)
       const localChildren = (state.users || []).filter(u => String(u.parentId || "") === String(uid));
       for (const u of localChildren) {
         const hasInv = (state.investments || []).some(inv => matchesUser(inv, u) && String(inv.status || "").startsWith("Actif"))
           || !!u.hasInvestment;
         if (hasInv) qualifiedUids.add(String(uidOf(u)));
       }
-      // 2) Filleuls issus de la collection referrals (chemin normal membre)
       const refs = window.__myReferrals || [];
       for (const r of refs) {
         const childUid = String(r.childUid || r.id || "");
@@ -4310,13 +4203,11 @@ window.refreshMissionProgress = async function() {
           qualifiedUids.add(childUid);
           continue;
         }
-        // Commission déjà versée = le filleul a investi
         if ((window.__myCommissions || []).some(c => String(c.childUid || "") === childUid)) {
           qualifiedUids.add(childUid);
           continue;
         }
       }
-      // 3) Vérifier les profils filleuls (hasInvestment) quand les règles le permettent
       if (auth && auth.currentUser && typeof getDoc === "function") {
         const toCheck = refs
           .map(r => String(r.childUid || r.id || ""))
@@ -4337,7 +4228,6 @@ window.refreshMissionProgress = async function() {
         }));
       }
       qualified = qualifiedUids.size;
-      // 4) Compteur serveur sur le profil parrain (max pour ne jamais reculer)
       if (auth && auth.currentUser) {
         try {
           const profileSnap = await getDoc(doc(db, "profiles", auth.currentUser.uid));
@@ -4350,7 +4240,6 @@ window.refreshMissionProgress = async function() {
           }
         } catch (_) {}
       }
-      // Persister le compteur si on a une valeur plus haute (progression visible au rechargement)
       if (auth && auth.currentUser && qualified > Number(current.missionQualifiedCount || 0)) {
         current.missionQualifiedCount = qualified;
         try {
@@ -4385,10 +4274,8 @@ window.refreshMissionProgress = async function() {
     const completedNote = document.getElementById("missionCompletedNote");
     const locked = document.getElementById("missionNextLocked");
 
-    // Auto-validation locale de la mission si objectif atteint
     if (done && !current["mission" + level + "Done"]) {
       current["mission" + level + "Done"] = true;
-      // le solde n'est PAS crédité ici : seul l'administrateur verse la récompense
       current.missionLevel = level + 1;
       current.missionQualifiedCount = qualified;
       try { saveLocalState && saveLocalState(); } catch(_){}
@@ -4444,7 +4331,6 @@ document.getElementById("registerForm").addEventListener("submit", async (e) => 
     let cred;
     try { cred = await createUserWithEmailAndPassword(auth, email, pass); }
     catch (cerr) {
-      // e-mail déjà connu : si son compte a été effacé par l'admin, on le reprend comme une nouvelle inscription
       if (cerr && cerr.code === "auth/email-already-in-use" && email !== ADMIN_EMAIL_FIREBASE) cred = await reclaimDeletedAccount(email, pass);
       else throw cerr;
     }
@@ -4512,8 +4398,11 @@ document.getElementById("loginForm").addEventListener("submit", async (e) => {
     if (err && (err.accountDeleted || window.__delBusy)) return;   // message déjà affiché
     console.error(err);
     const msg = (err && (err.message || err.code || "")).toString();
-    if (err.code === "auth/invalid-credential" || err.code === "auth/wrong-password") {
-      fbToast("E-mail ou mot de passe incorrect. Si ton compte a été supprimé par l’administrateur, inscris-toi à nouveau.");
+    if (err.code === "auth/user-not-found") {
+      fbToast("Compte introuvable. Inscris-toi d’abord (« Créer un compte »).");
+      try { switchAuth("register"); } catch (_) {}
+    } else if (err.code === "auth/invalid-credential" || err.code === "auth/wrong-password" || err.code === "auth/invalid-login-credentials") {
+      fbToast("Compte introuvable ou mot de passe incorrect. Si tu n’as pas de compte (ou s’il a été supprimé), inscris-toi d’abord.");
     } else if (msg.includes("permission") || msg.includes("Permissions Firestore") || err.code === "permission-denied") {
       fbToast("Permissions Firestore insuffisantes. Mettez à jour les Règles Firestore (voir console).");
     } else {
@@ -4568,7 +4457,6 @@ document.getElementById("logoutBtn").addEventListener("click", async (e) => {
   toast("Déconnexion effectuée.");
 }, true);
 
-// Envoi Firestore uniquement : aucune dépendance à Firebase Storage pour les dépôts.
 window.syncDepositToFirebase = async function(record, proofData) {
   const user = auth.currentUser;
   if (!user || !firebaseReady || adminMode) throw new Error("Session Firebase client indisponible.");
@@ -4582,7 +4470,6 @@ window.syncDepositToFirebase = async function(record, proofData) {
     status: "En attente", created: record.created || Date.now()
   };
   try {
-    // Méthode principale : API REST (réponse confirmée par le serveur avant le message de succès)
     await fsFetch("POST", "/deposits?documentId=" + encodeURIComponent(depositId), { fields: fieldsTo({ ...payload, createdAt: new Date() }) }, 30000);
     return { id: depositId };
   } catch (e) {
@@ -4594,7 +4481,6 @@ window.syncDepositToFirebase = async function(record, proofData) {
   return { id: depositId };
 };
 
-// Transfert gains → dépôt SANS serveur : demande « En attente », validée ensuite par l'administrateur.
 window.transferGainsToDeposit = async function(amount, requestId) {
   const user = auth.currentUser;
   if (!user || !firebaseReady || adminMode) throw new Error("Session membre requise.");
@@ -4839,17 +4725,10 @@ onAuthStateChanged(auth, async (user) => {
     renderStep();
   }
 
-  // ===== Moteur des jeux : retiré d'ici. Penalty + Aviator tournent maintenant sur le serveur
-  // ===== Supabase (voir le script « JEUX EN LIGNE » plus bas). Plus aucun mode local.
 })();
 </script>
 
 <script>
-/* =====================================================================
-   VINTO · JEUX EN LIGNE (Penalty + Aviator) — client
-   Tout est calculé côté serveur (Supabase). Ici : affichage + appels.
-   Aucun mode local : si le serveur est injoignable, on le dit et on ne joue pas.
-   ===================================================================== */
 (function () {
   "use strict";
 
@@ -4872,9 +4751,6 @@ onAuthStateChanged(auth, async (user) => {
   }
   function mkErr(msg, kind) { var e = new Error(msg); e.kind = kind; return e; }
 
-  /* ------------------------------------------------------------------
-     1. API (Edge Function Supabase « vinto-game »)
-     ------------------------------------------------------------------ */
   function idToken() {
     var a = window.fbAuth, u = a && a.currentUser;
     if (!u) return Promise.reject(mkErr("Connecte-toi pour jouer.", "auth"));
@@ -4911,9 +4787,6 @@ onAuthStateChanged(auth, async (user) => {
     });
   }
 
-  /* ------------------------------------------------------------------
-     2. Portefeuille (fonds / capital / gains) + barre affichée sur les 2 jeux
-     ------------------------------------------------------------------ */
   var W = { capital: 0, gameGains: 0, totalStaked: 0, maxPayout: 500000, pen: null, at: 0 };
   var NET = { online: null };
   var BARS = [];
@@ -4999,7 +4872,6 @@ onAuthStateChanged(auth, async (user) => {
     if (w.penaltyLadder && w.penaltyLadder.length === 5) { W.pen = w.penaltyLadder.map(Number); if ($("pnLadder") && $("pnLadder").children.length) penRender(); }
     window.__vintoGameWallet = { capital: W.capital, gameGains: W.gameGains, totalStaked: W.totalStaked };
     renderBars(old);
-    // l'accueil / le retrait sont redessinés au premier chargement et dès que les montants changent
     if (!wasLoaded || old.capital !== W.capital || old.gameGains !== W.gameGains || oldStaked !== W.totalStaked) {
       try { if (typeof window.renderAll === "function") window.renderAll(); } catch (_) {}
     }
@@ -5016,7 +4888,6 @@ onAuthStateChanged(auth, async (user) => {
     var s = bar.querySelector("[data-fund-status]"); if (!s) return;
     s.textContent = msg || ""; s.className = "vg-fund-status " + (cls || "");
   }
-  // capital insuffisant : on ouvre directement le panneau « Alimenter » sur la page de jeu
   function openFund(e) {
     if (!e || !/insuffisant/i.test(e.message || "")) return;
     BARS.forEach(function (bar) {
@@ -5082,16 +4953,10 @@ onAuthStateChanged(auth, async (user) => {
     renderBars(null);
   }
 
-  /* ------------------------------------------------------------------
-     2b. SONS — synthétisés dans le téléphone (WebAudio), aucun fichier.
-     Style « salle de jeu haut de gamme » : cloches de verre, souffle de réacteur,
-     impact sourd avec réverbération douce. Aviator + Penalty.
-     ------------------------------------------------------------------ */
   var Snd = (function () {
     var ctx = null, master = null, rv = null, nb = null, flight = null, unlocked = false, muted = false, VOL = 1.35;
     try { muted = localStorage.getItem("vintoMute") === "1"; } catch (_) {}
     function mkNoise(c) { var n = c.sampleRate * 2, b = c.createBuffer(1, n, c.sampleRate), d = b.getChannelData(0); for (var i = 0; i < n; i++) d[i] = Math.random() * 2 - 1; return b; }
-    // réverbération : bruit stéréo qui s'éteint en s'assombrissant
     function mkRev(c) {
       var len = Math.floor(c.sampleRate * 1.8), b = c.createBuffer(2, len, c.sampleRate), cv = c.createConvolver();
       for (var ch = 0; ch < 2; ch++) { var d = b.getChannelData(ch), lp = 0; for (var i = 0; i < len; i++) { var k = i / len; lp += ((Math.random() * 2 - 1) - lp) * (0.85 - 0.65 * k); d[i] = lp * Math.pow(1 - k, 2.4) * 2.4; } }
@@ -5118,7 +4983,6 @@ onAuthStateChanged(auth, async (user) => {
       fl.frequency.setValueAtTime(f1, t); fl.frequency.exponentialRampToValueAtTime(f2, t + at + de);
       s.connect(fl); fl.connect(env(c, out, t, pk, at, de, wet)); s.start(t, Math.random() * 0.8); s.stop(t + at + de + 0.05);
     }
-    // cloche de verre : partiels inharmoniques qui s'éteignent à des vitesses différentes
     var BP = [[1, 1, 1], [2.76, 0.42, 0.55], [5.4, 0.2, 0.32], [8.93, 0.09, 0.18]];
     function bell(c, out, t, f, pk, de, wet) { for (var i = 0; i < BP.length; i++) tone(c, out, t, f * BP[i][0], "sine", pk * BP[i][1], 0.002, de * BP[i][2], 0, wet == null ? 0.5 : wet); }
     function crowd(c, out, b, t, pk, de) { burst(c, out, b, t, "bandpass", 650, 1250, 0.6, pk, 0.55, de, 0.35); burst(c, out, b, t + 0.1, "bandpass", 1800, 2600, 0.8, pk * 0.35, 0.5, de * 0.8, 0.3); }
@@ -5130,7 +4994,6 @@ onAuthStateChanged(auth, async (user) => {
     var CH = [1760, 2217, 2637, 3520];
 
     var FX = {
-      /* ---- Aviator ---- */
       tick: function (c, o, b, t, last) {
         tone(c, o, t, 1150, "sine", 0.22, 0.002, 0.05); burst(c, o, b, t, "bandpass", 3200, 2600, 1.4, 0.08, 0.001, 0.02);
         if (last) bell(c, o, t + 0.01, 1760, 0.22, 0.7, 0.5);
@@ -5160,7 +5023,6 @@ onAuthStateChanged(auth, async (user) => {
         tone(c, o, t, 440, "sine", 0.1, 0.004, 0.22); burst(c, o, b, t + 0.03, "highpass", 7000, 7000, 0.8, 0.05, 0.001, 0.05); burst(c, o, b, t + 0.11, "highpass", 7500, 7500, 0.8, 0.04, 0.001, 0.05);
       },
       zone: function (c, o, b, t) { bell(c, o, t, 1319, 0.13, 0.7, 0.5); bell(c, o, t + 0.09, 1976, 0.13, 0.9, 0.5); },
-      /* ---- Penalty ---- */
       pStart: function (c, o, b, t) { whistle(c, o, b, t, 0.42); },
       pDive: function (c, o, b, t) { burst(c, o, b, t, "bandpass", 500, 2800, 0.9, 0.3, 0.06, 0.3, 0.2); },
       pLand: function (c, o, b, t) { tone(c, o, t, 120, "sine", 0.55, 0.003, 0.2, 45); burst(c, o, b, t, "lowpass", 900, 200, 0.8, 0.25, 0.002, 0.15); },
@@ -5188,7 +5050,6 @@ onAuthStateChanged(auth, async (user) => {
       }
     };
 
-    // bruit de vol continu : souffle d'air + turbine feutrée, le ton monte avec le multiplicateur
     function buildFlight(c, out, t) {
       var g = c.createGain(); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(1, t + 1.2); g.connect(out);
       if (rv) { var w = c.createGain(); w.gain.value = 0.2; g.connect(w); w.connect(rv); }
@@ -5266,9 +5127,6 @@ onAuthStateChanged(auth, async (user) => {
     return { play: play, flightStart: flightStart, flightPitch: flightPitch, flightStop: flightStop, mount: mountButtons, isMuted: function () { return muted; }, _t: { FX: FX, mkNoise: mkNoise, buildFlight: buildFlight, mkChain: mkChain, setNb: function (x) { nb = x; } } };
   })();
 
-  /* ------------------------------------------------------------------
-     3. Résultat plein écran (victoire / perte)
-     ------------------------------------------------------------------ */
   function hideResult() { var o = $("gameResultFx"); if (o) o.className = ""; }
   function showResult(win, title, detail, big) {
     var o = $("gameResultFx"); if (!o) return;
@@ -5292,9 +5150,6 @@ onAuthStateChanged(auth, async (user) => {
     buzz(win ? [40, 40, 80] : 220);
   }
 
-  /* ------------------------------------------------------------------
-     4. PENALTY — le serveur tire au sort chaque tir (but ou arrêt) : le téléphone ne fait que l'animer
-     ------------------------------------------------------------------ */
   var P = { s: null, starting: false, busy: false };
   var PEN_DEF = [1.45, 2.79, 6.34, 17.62, 62.94];   // affichage avant la partie ; le serveur envoie l'échelle réelle
   function capPay(stake, pot) { return Math.max(stake, Math.min(Math.floor(pot), W.maxPayout || Infinity)); }
@@ -5349,7 +5204,6 @@ onAuthStateChanged(auth, async (user) => {
     }).then(function () { P.starting = false; penRender(); });
   }
 
-  /* ===== Gardien v3 : 26 poses, pieds au sol, animations visibles, sons ===== */
   var KP = (function () {
     var GI = null, T = [], LAST = { col: 2, row: 1 }, XS = [10, 30, 50, 70, 90], BY = [82.3, 52.8, 25.2];
     var POOL = [[[4], [3, 4], [3, 10], [3, 4], [4]], [[13, 5], [15, 13], [11, 12], [15, 13], [13, 5]], [[6, 16], [7, 16], [9, 17], [7, 16], [6, 16]]];
@@ -5412,7 +5266,6 @@ onAuthStateChanged(auth, async (user) => {
         })(i);
       }
     }
-    // o.x = position (% largeur du but) ; o.ball : le ballon DU SPRITE se place sur (o.x, o.cy) ; sinon pieds au sol
     function show(kp, k, o) {
       o = o || {};
       var i, els, e, g = kp.querySelectorAll(".ghost");
@@ -5461,14 +5314,12 @@ onAuthStateChanged(auth, async (user) => {
         }
         later(function () {
           if (r.goal) {
-            // raté : il retombe au sol, bras tendus, le ballon passe à côté et rentre
             Array.prototype.forEach.call(kp.querySelectorAll(".ghost"), function (n) { n.parentNode.removeChild(n); });
             ring(kp, tx, ty, "#f66");
             e.animate([{ transform: tf }, { transform: "translate(" + dx.toFixed(1) + "px," + (-(0.26 - hs / 2) * H).toFixed(1) + "px) rotate(" + rot + "deg) scale(1.04,.96)" }], { duration: 320, easing: "cubic-bezier(.5,0,1,.7)", fill: "both" });
             later(function () { Snd.play("pLand"); ring(kp, tx, 0, "#e8c9a0"); }, 320);
             return;
           }
-          // arrêt : la pose avec le ballon dans les gants, placée EXACTEMENT sur le ballon
           var pool = POOL[row][col], k = pool[Math.floor(Math.random() * pool.length)];
           var c = show(kp, k, { x: tx, cy: ty, ball: true, side: side });
           ring(kp, tx, ty, "#9ff"); ring(kp, tx, ty, "#fff");
@@ -5504,8 +5355,6 @@ onAuthStateChanged(auth, async (user) => {
   function penAim(z, row) {
     var a = $("pnAim"); a.style.left = [14, 32, 50, 68, 86][z] + "%"; a.style.top = [26, 41, 55][row || 0] + "%"; a.classList.remove("on"); void a.offsetWidth; a.classList.add("on");
   }
-  // animation d'un tir ; r = réponse du serveur { goal, keeper }
-  // effets du gardien : poussière à l'atterrissage + étincelles aux gants sur un arrêt
   function penFx(kp, sc, r, z, row) {
     if (REDUCED) return;
     setTimeout(function () {
@@ -5522,7 +5371,6 @@ onAuthStateChanged(auth, async (user) => {
       (function (e) { setTimeout(function () { if (e.parentNode) e.parentNode.removeChild(e); }, 750); })(sp);
     }
   }
-  /* ===== Tireur : course d'élan + frappe ===== */
   var KK = (function () {
     var el = null, T = [];
     var SVG = '<svg viewBox="0 0 60 92" xmlns="http://www.w3.org/2000/svg"><ellipse cx="30" cy="89" rx="16" ry="3" fill="#0006"/>' +
@@ -5556,7 +5404,6 @@ onAuthStateChanged(auth, async (user) => {
     };
   })();
   try { KK.reset(); } catch (_) {}
-  // gerbe d'emojis (but : confettis dans le filet)
   function pnBurst(sc, cx, cy, list, n) {
     for (var i = 0; i < n; i++) (function (i) {
       var f = document.createElement("i"), a = i / n * 6.283 + Math.random() * .4, d = 40 + Math.random() * 50; f.className = "pn-fx"; f.textContent = list[i % list.length]; f.style.left = cx + "px"; f.style.top = cy + "px"; sc.appendChild(f);
@@ -5588,7 +5435,6 @@ onAuthStateChanged(auth, async (user) => {
         }
       }
       setTimeout(function () {
-        // hauteur du plongeon : sur un arrêt le gardien va exactement à la case touchée ; sur un but il plonge à côté
         var kr = (typeof r.keeperRow === "number" && r.keeperRow >= 0 && r.keeperRow <= 2) ? r.keeperRow : (r.goal ? (((row || 0) + 1 + Math.floor(Math.random() * 2)) % 3) : (row || 0));
         kp.style.setProperty("--ky", ["-38%", "-14%", "6%"][kr]);
         if (typeof r.keeperCol === "number") kp.style.setProperty("--kx", ["10%", "30%", "50%", "70%", "90%"][r.keeperCol]);
@@ -5660,12 +5506,6 @@ onAuthStateChanged(auth, async (user) => {
     }).then(function () { s.cashing = false; penRender(); });
   }
 
-  /* ------------------------------------------------------------------
-     5. AVIATOR — vols partagés en continu (le serveur décide de tout)
-     Un vol : 10 s de mises → décollage → crash → 4 s d'affichage → vol suivant.
-     L'avion vole pour tout le monde, même quand personne ne mise.
-     Pas de « continuer » : encaisser = gain versé tout de suite, crash = mise perdue.
-     ------------------------------------------------------------------ */
   var DELAY_MS = 800;   // l'affichage a 0,8 s de retard : l'avion ne dépasse jamais le point de crash réel
   function freshC() {
     return { on: false, r: null, bet: null, offset: 0, hasOffset: false, rate: 0.09, raf: 0, pollT: 0, busy: false,
@@ -5680,7 +5520,6 @@ onAuthStateChanged(auth, async (user) => {
   function crashStakeValue() { return Math.floor(Number($("crashStake").value)); }
   function myBetNow() { return C.bet && C.r && C.bet.key === C.r.takeoffAt ? C.bet : null; }
 
-  /* --- avion : position calculée en continu (pas de paliers de 0,01), dessiné par le GPU (transform) ; traînée = canvas --- */
   var SKY = { w: 340, h: 300, t: 0, d: 1 }, TR = { g: null, ang: 0, last: 0, sp: [], em: 0, xs: new Float32Array(64), ys: new Float32Array(64), px: 0, py: 0 };
   function skySize(force) {
     var n = Date.now(); if (!force && n - SKY.t < 600) return; SKY.t = n;
@@ -5691,7 +5530,6 @@ onAuthStateChanged(auth, async (user) => {
       if (cv) { cv.width = Math.round(SKY.w * d); cv.height = Math.round(SKY.h * d); }
     }
   }
-  // trajectoire (en % du ciel) : amorce depuis le bord gauche (u < 0) puis montée (u de 0 à 1)
   var X0 = 18, Y0 = 22, DX = 64, DY = 50;
   function cx(u) { return u < 0 ? X0 * (1 + u) : X0 + DX * u; }
   function cy(u) { return u < 0 ? Y0 - 14 * u * u : Y0 + DY * Math.pow(u, 1.25); }
@@ -5711,7 +5549,6 @@ onAuthStateChanged(auth, async (user) => {
     }
   }
   function rgba(c, a) { return "rgba(" + c[0] + "," + c[1] + "," + c[2] + "," + a + ")"; }
-  // traînée lumineuse orange : du bord gauche jusqu'à la queue de l'avion, elle grandit avec la montée
   function drawTrail(p, mode, dt, now) {
     var g = TR.g || (TR.g = $("vgTrail").getContext("2d")); if (!g) return;
     var W = SKY.w, H = SKY.h, d = SKY.d, xs = TR.xs, ys = TR.ys, n = 0, i, u;
@@ -5722,7 +5559,6 @@ onAuthStateChanged(auth, async (user) => {
     var px = xs[n - 1], py = ys[n - 1], hx = Math.cos(TR.ang), hy = -Math.sin(TR.ang), L = 0, ti = n - 1, tx = px, ty = py;
     for (i = n - 1; i > 0; i--) { var sl = Math.hypot(xs[i] - xs[i - 1], ys[i] - ys[i - 1]); if (L + sl >= 38) { var f = (38 - L) / sl; tx = xs[i] + (xs[i - 1] - xs[i]) * f; ty = ys[i] + (ys[i - 1] - ys[i]) * f; ti = i; break; } L += sl; tx = xs[i - 1]; ty = ys[i - 1]; ti = i - 1; }
     TR.px = px; TR.py = py;
-    // aire sous la courbe, qui s'estompe vers la gauche
     g.beginPath(); g.moveTo(xs[0], H); for (i = 0; i < n; i++) g.lineTo(xs[i], ys[i]); g.lineTo(px, H); g.closePath();
     var ag = g.createLinearGradient(0, py, 0, H); ag.addColorStop(0, rgba(A, 0.36)); ag.addColorStop(0.55, rgba(A, 0.12)); ag.addColorStop(1, rgba(A, 0));
     g.fillStyle = ag; g.fill();
@@ -5736,7 +5572,6 @@ onAuthStateChanged(auth, async (user) => {
     g.lineWidth = 3.6; g.strokeStyle = lg(1); g.stroke();
     g.lineWidth = 1.4; var cg = g.createLinearGradient(xs[0], 0, px + 1, 0); cg.addColorStop(0.3, "rgba(255,255,255,0)"); cg.addColorStop(1, "rgba(255,248,220,.95)"); g.strokeStyle = cg; g.stroke();
     g.globalCompositeOperation = "lighter";
-    // traînée chaude : les ~120 derniers pixels brillent de plus en plus près de la queue
     L = 0; for (i = n - 1; i > 0 && L < 120; i--) {
       var sl2 = Math.hypot(xs[i] - xs[i - 1], ys[i] - ys[i - 1]), q2 = 1 - L / 120; L += sl2;
       g.beginPath(); g.moveTo(xs[i], ys[i]); g.lineTo(xs[i - 1], ys[i - 1]); g.lineWidth = 2 + 7 * q2; g.strokeStyle = rgba(B, 0.5 * q2 * q2); g.stroke();
@@ -5746,13 +5581,11 @@ onAuthStateChanged(auth, async (user) => {
       og.addColorStop(0, "rgba(255,238,175,.95)"); og.addColorStop(0.25, "rgba(255,176,64,.55)"); og.addColorStop(0.6, "rgba(255,112,22,.18)"); og.addColorStop(1, "rgba(255,90,10,0)");
       g.fillStyle = og; g.fillRect(tx - rr, ty - rr, rr * 2, rr * 2);
       if (!REDUCED) {
-        // rayons de lumière derrière la queue
         for (var r = -1; r <= 1; r++) {
           var a2 = Math.atan2(-hy, -hx) + r * 0.13, len = 54 + 26 * Math.sin(now * 0.017 + r * 2), ex = tx + Math.cos(a2) * len, ey = ty + Math.sin(a2) * len;
           var rg = g.createLinearGradient(tx, ty, ex, ey); rg.addColorStop(0, rgba(B, 0.55)); rg.addColorStop(1, rgba(A, 0));
           g.beginPath(); g.moveTo(tx, ty); g.lineTo(ex, ey); g.lineWidth = r === 0 ? 2.2 : 1.4; g.strokeStyle = rg; g.stroke();
         }
-        // éclats de lumière (pas de fumée)
         TR.em += dt * 60; var sp = TR.sp;
         while (TR.em >= 1) { TR.em -= 1; if (sp.length < 40) { var sp0 = 55 + Math.random() * 120; sp.push({ x: tx + (Math.random() - 0.5) * 6, y: ty + (Math.random() - 0.5) * 6, vx: -hx * sp0 + (Math.random() - 0.5) * 46, vy: -hy * sp0 + (Math.random() - 0.5) * 46 - 8, l: 0.45 + Math.random() * 0.5, m: 1, s: 1 + Math.random() * 1.8 }); sp[sp.length - 1].m = sp[sp.length - 1].l; } }
         for (i = sp.length - 1; i >= 0; i--) {
@@ -5761,7 +5594,6 @@ onAuthStateChanged(auth, async (user) => {
           g.fillStyle = "rgba(255," + Math.round(150 + 90 * k2) + "," + Math.round(50 + 50 * k2) + "," + (0.9 * k2).toFixed(2) + ")";
           g.beginPath(); g.arc(o.x, o.y, o.s * (0.4 + 0.6 * k2), 0, 6.2832); g.fill();
         }
-        // reflet qui court le long du trait
         var sw = ((now / 1500) % 1) * (n - 1), w;
         for (i = Math.max(1, Math.floor(sw) - 4); i <= Math.min(n - 1, Math.floor(sw) + 4); i++) {
           w = 1 - Math.abs(i - sw) / 5; if (w <= 0) continue;
@@ -5809,7 +5641,6 @@ onAuthStateChanged(auth, async (user) => {
     var f = $("vgCountFill"); if (f) f.style.width = "0%";
     C.tickN = 0;
   }
-  // état visuel du ciel : waiting | flying | crashed
   function setUi(state, o) {
     if (C.ui === state && !(state === "crashed" && C.uiKey !== o.key)) return;
     C.ui = state; C.uiKey = o ? o.key : null;
@@ -5850,7 +5681,6 @@ onAuthStateChanged(auth, async (user) => {
     });
   }
 
-  // boutons selon la phase (mise possible seulement avant le décollage)
   function renderControls() {
     var r = C.r, b = myBetNow(), ph = r ? r.phase : "", now = srvNow();
     var active = !!(b && b.status === "active");
@@ -5877,7 +5707,6 @@ onAuthStateChanged(auth, async (user) => {
     setTxt("vgMyBet", my);
   }
 
-  // boucle d'affichage : tout est calculé à partir de l'horloge du serveur
   function frame() {
     if (!C.on) return;
     C.raf = requestAnimationFrame(frame);
@@ -5922,7 +5751,6 @@ onAuthStateChanged(auth, async (user) => {
     setUi("waiting");
   }
 
-  /* -- échanges avec le serveur -- */
   function schedule() {
     clearTimeout(C.pollT);
     if (!C.on || !C.r) return;
@@ -5975,13 +5803,11 @@ onAuthStateChanged(auth, async (user) => {
     var was = prev && prev.key === key ? prev.phase : "";
     var r = { key: key, phase: st.phase, takeoffAt: st.takeoffAt, bettingOpensAt: st.bettingOpensAt,
               nextTakeoffAt: st.nextTakeoffAt, crashAt: st.crashAt, bust: st.bust };
-    // mon pari sur ce vol
     var mb = st.myBet, old = C.bet && C.bet.key === key ? C.bet : null;
     if (mb) {
       C.bet = { key: key, id: mb.sessionId, stake: Number(mb.stake), status: mb.status, mult: mb.multiplier, payout: Number(mb.payout || 0),
                 reported: !!(old && old.reported && old.status === mb.status) };
     } else if (!old) C.bet = null;
-    // on ne revient jamais en arrière : un vol en cours ne repasse pas en attente
     if (prev && prev.key === key && prev.phase === "flying" && r.phase === "waiting") r.phase = "flying";
     C.r = r; C.sig = "";
     if (r.phase === "waiting") setUi("waiting");
@@ -5991,11 +5817,9 @@ onAuthStateChanged(auth, async (user) => {
       setUi("crashed", { bust: r.bust, animate: fresh, key: r.key });
     }
     if (C.bet) reportBet(C.bet, r.bust != null ? r.bust : (C.bet.mult || 0));
-    // résultat d'un vol que je viens de rater (je n'étais plus sur la page)
     if (r.phase === "crashed" && !C.bet) { /* aucune mise : rien à annoncer */ }
   }
 
-  /* -- actions du joueur -- */
   function crashStart() {
     var r = C.r;
     if (C.starting || !r || r.phase !== "waiting" || myBetNow()) return;
@@ -6046,9 +5870,6 @@ onAuthStateChanged(auth, async (user) => {
   }
   function roundStop() { Snd.flightStop(); C.on = false; clearTimeout(C.pollT); cancelAnimationFrame(C.raf); }
 
-  /* ------------------------------------------------------------------
-     6. Reprise des parties en cours + démarrage
-     ------------------------------------------------------------------ */
   function restoreActive() {
     return call("active").then(function (r) {
       setNet(true); applyWallet(r.wallet);
@@ -6068,15 +5889,12 @@ onAuthStateChanged(auth, async (user) => {
   }
   var _booted = false;
   function onLogin() {
-    // nouvel utilisateur : on repart d'un état propre
     W.capital = 0; W.gameGains = 0; W.totalStaked = 0; W.at = 0; window.__vintoGameWallet = null;
     roundStop(); C = freshC(); P.s = null; P.busy = false; NET.online = null;
     mountBars(); resetFlight(); hideBadge(); penReset(); penRender(); renderControls();
     var tries = 0;
     (function attempt() {
       refreshWallet().then(function () { return restoreActive(); }).catch(function (e) {
-        // réseau lent, serveur qui se réveille ou session pas prête : on réessaie (avant, un seul échec
-        // laissait les gains de jeu à 0 sur l'accueil et au retrait jusqu'à la prochaine ouverture d'un jeu)
         if (e && e.kind === "business") return;
         if (tries++ < 8) setTimeout(attempt, Math.min(15000, 2500 * tries));
       });
@@ -6084,9 +5902,6 @@ onAuthStateChanged(auth, async (user) => {
     if (document.querySelector("#page-crash.active")) roundStart();
   }
 
-  /* ------------------------------------------------------------------
-     7. Admin (difficulté + statistiques) — réglage serveur, valable pour tous
-     ------------------------------------------------------------------ */
   var DIFF_LABELS = { easy: "Facile", normal: "Normal", hard: "Difficile" };
   function syncDifficultyButtons(d) {
     if (!d) return;
@@ -6095,7 +5910,6 @@ onAuthStateChanged(auth, async (user) => {
     var b = $(map[d]); if (b) b.classList.add("selected");
     var st = $("vintoDiffStatus"); if (st) { st.textContent = ""; var bb = document.createElement("b"); bb.textContent = DIFF_LABELS[d] || d; st.appendChild(document.createTextNode("Réglage actuel : ")); st.appendChild(bb); }
   }
-  // relit le réglage serveur quand l'admin ouvre son tableau (les 3 boutons sont tout en haut)
   function refreshAdminDifficulty(tries) {
     tries = typeof tries === "number" ? tries : 0;
     var panel = $("adminPanel"); if (!panel || panel.classList.contains("hidden")) return;
@@ -6166,9 +5980,6 @@ onAuthStateChanged(auth, async (user) => {
     }).catch(function (e) { summary.textContent = e.message || "Statistiques indisponibles."; });
   };
 
-  /* ------------------------------------------------------------------
-     8. Branchements
-     ------------------------------------------------------------------ */
   function bindStake(inputId, boxId, chipsId, min) {
     var inp = $(inputId);
     var box = $(boxId);
@@ -6192,10 +6003,9 @@ onAuthStateChanged(auth, async (user) => {
     var fx = $("gameResultFx"); if (fx) fx.addEventListener("click", hideResult);
     mountBars(); buildBoom(); Snd.mount();
 
-    // ouverture des pages de jeu
     var orig = window.showPage;
     if (typeof orig === "function" && !orig._vg) {
-      var wrapped = function (name) { var r = orig.apply(this, arguments); if (name === "crash") roundStart(); else roundStop(); if (name === "penalty" || name === "crash") onEnterGamePage(name); if (name === "admin") setTimeout(refreshAdminDifficulty, 400); return r; };
+      var wrapped = function (name) { var r = orig.apply(this, arguments); if (name === "crash") roundStart(); else roundStop(); if (name === "penalty" || name === "crash") onEnterGamePage(name); if (name === "home" || name === "withdraw") { try { softRefresh(false); } catch (_) {} } if (name === "admin") setTimeout(refreshAdminDifficulty, 400); return r; };
       wrapped._vg = true; window.showPage = wrapped;
       try { showPage = wrapped; } catch (_) {}
     }
@@ -6204,7 +6014,6 @@ onAuthStateChanged(auth, async (user) => {
       var onGame = document.querySelector("#page-penalty.active, #page-crash.active");
       if (onGame && window.current) { refreshWallet().catch(function () {}); if (C.on) { clearTimeout(C.pollT); poll(); } }
     });
-    // le jeu suit la connexion Firebase (même si enter() est passé avant que Firebase soit prêt)
     var waited = 0, iv = setInterval(function () {
       if (window.fbAuth && typeof window.fbAuth.onAuthStateChanged === "function") {
         clearInterval(iv);
@@ -6213,8 +6022,6 @@ onAuthStateChanged(auth, async (user) => {
     }, 500);
     window.vintoGamesOnLogin = function () { _booted = true; onLogin(); };
     window.refreshVintoGameWallet = refreshWallet;
-    // Les gains de jeu comptent dans le solde de retrait : ils doivent rester à jour sur TOUTES les pages
-    // (accueil, retrait, transfert), pas seulement quand une page de jeu est ouverte.
     var lastSoft = 0;
     function softRefresh(force) {
       if (!window.current || document.hidden) return;
@@ -6228,7 +6035,6 @@ onAuthStateChanged(auth, async (user) => {
     setInterval(function () { softRefresh(false); }, 30000);
     document.addEventListener("visibilitychange", function () { if (!document.hidden) softRefresh(false); });
     window.addEventListener("online", function () { softRefresh(true); });
-    // Avant un retrait / transfert : on s'assure d'avoir les gains de jeu à jour (réponse : true si chargés)
     window.ensureGameWallet = function (maxMs) {
       if (window.__vintoGameWallet && W.at && Date.now() - W.at < 15000) return Promise.resolve(true);
       return new Promise(function (resolve) {
@@ -6239,9 +6045,6 @@ onAuthStateChanged(auth, async (user) => {
       });
     };
     window.vintoAdminResetGames = function () { return call("admin_reset_games", { confirm: "EFFACER" }); };
-    // supprime les comptes de connexion Firebase (tous sauf l'admin) : le serveur Supabase détient la clé Firebase
-    window.vintoAdminDeleteAuthUsers = function () { return call("admin_delete_auth_users", { confirm: "EFFACER" }, 90000); };
-    window.vintoAdminAuthCheck = function () { return call("admin_auth_check", {}, 45000); };
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
 })();
@@ -6321,7 +6124,7 @@ body #bottomNav.hidden,body.auth-mode #bottomNav{display:none!important}
 .pn-zone{width:20%!important}
 .pn-zone[data-z="0"]{left:0!important}.pn-zone[data-z="1"]{left:20%!important}.pn-zone[data-z="2"]{left:40%!important}.pn-zone[data-z="3"]{left:60%!important}.pn-zone[data-z="4"]{left:80%!important}
 .pn-zone i{inset:4%!important;border-radius:6px!important}
-/* ===== FLUIDITÉ ===== */
+
 html{scroll-behavior:auto!important}
 html,body{background-attachment:scroll!important}
 *{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
@@ -6369,7 +6172,6 @@ body{overscroll-behavior-y:none;-webkit-overflow-scrolling:touch}
     });
   }
 
-  /* ---- Toast difficulté : admin uniquement ---- */
   (function () {
     var t0 = window.toast;
     if (typeof t0 !== "function") return;
@@ -6381,12 +6183,10 @@ body{overscroll-behavior-y:none;-webkit-overflow-scrolling:touch}
       return t0.apply(this, arguments);
     };
   })();
-  /* ---- Copie ---- */
   function copyTxt(t, msg) {
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(function () { say(msg); }, function () { say("Copiez : " + t); });
     else say("Copiez : " + t);
   }
-  /* ---- Dépôt : Cameroun = Orange uniquement, +225 hors Côte d’Ivoire, nom à copier ---- */
   function depCountry() {
     var sel = document.querySelector("#depositMethodModal select") || document.getElementById("depositCountry");
     return String((sel && sel.value) || (window.current && window.current.country) || "CI").toUpperCase();
@@ -6424,7 +6224,6 @@ body{overscroll-behavior-y:none;-webkit-overflow-scrolling:touch}
     try { if (depCountry() === "CM" || (pendingDeposit.country === "CM")) pendingDeposit.method = "Orange Money"; } catch (_) {}
     var r = _gtp.apply(this, arguments); addNameBtn(); return r;
   };
-  /* ---- Tirer vers le bas pour actualiser ---- */
   (function () {
     var ind = document.createElement("div"); ind.id = "ptr"; ind.textContent = "↻"; document.body.appendChild(ind);
     var y0 = null, d = 0;
@@ -6446,7 +6245,6 @@ body{overscroll-behavior-y:none;-webkit-overflow-scrolling:touch}
       else ind.style.transform = "";
     }, { passive: true });
   })();
-  /* Lien de parrainage : ouvre directement l'inscription avec le code du parrain */
   function goRegisterFromLink() {
     try {
       var p = new URLSearchParams(location.search).get("ref");
@@ -6465,5 +6263,4 @@ body{overscroll-behavior-y:none;-webkit-overflow-scrolling:touch}
 </script>
 </body>
 </html>
-
 
