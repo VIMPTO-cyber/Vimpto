@@ -694,8 +694,13 @@
         </div>
         <!-- RÉGLAGE DE LA DIFFICULTÉ : tout en haut du tableau administrateur -->
         <div style="background:#0d121b;border:1px solid #3b4659;border-radius:14px;padding:14px;margin:0 0 16px">
-          <b style="display:block;margin-bottom:8px">🎮 Difficulté des jeux (Aviator + Penalty) — AUTOMATIQUE</b>
-          <p class="small" style="margin:0 0 10px;color:#aeb9cb">ANTI-LOSS 30 : les probabilités sont fixes (avantage théorique 30 %, redistribution 70 %). Les limites de mise et de gain s'adaptent seules à la réserve (capital 500 000).</p>
+          <b style="display:block;margin-bottom:8px">🎮 Difficulté des jeux (Aviator + Penalty)</b>
+          <p class="small" style="margin:0 0 10px;color:#aeb9cb">Réglage serveur : s'applique à tous les téléphones, pour Aviator et Penalty, dès le prochain vol / la prochaine partie.<br>Choisis un niveau : 🟢 Facile, 🟡 Normal ou 🔴 Difficile.</p>
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px">
+            <button type="button" class="secondary vinto-diff-btn" data-diff="easy" id="diffBtnEasy" onclick="setVintoGameDifficulty('easy',this)" style="min-height:48px">🟢 Facile</button>
+            <button type="button" class="secondary vinto-diff-btn" data-diff="normal" id="diffBtnNormal" onclick="setVintoGameDifficulty('normal',this)" style="min-height:48px">🟡 Normal</button>
+            <button type="button" class="secondary vinto-diff-btn" data-diff="hard" id="diffBtnHard" onclick="setVintoGameDifficulty('hard',this)" style="min-height:48px">🔴 Difficile</button>
+          </div>
           <p id="vintoDiffStatus" class="small" style="margin:10px 0 0;color:#e5c17b">Réglage actuel : <b>lecture du serveur…</b></p>
         </div>
         <div class="row">
@@ -4782,7 +4787,7 @@ onAuthStateChanged(auth, async (user) => {
     });
   }
 
-  var W = { capital: 0, gameGains: 0, totalStaked: 0, maxPayout: 50000, pen: null, at: 0 };
+  var W = { capital: 0, gameGains: 0, totalStaked: 0, maxPayout: 500000, pen: null, at: 0 };
   var NET = { online: null };
   var BARS = [];
 
@@ -5898,23 +5903,12 @@ onAuthStateChanged(auth, async (user) => {
   }
 
   var DIFF_LABELS = { easy: "Facile", normal: "Normal", hard: "Difficile" };
-  function syncDifficultyButtons(d) { return; }
-  var TIER_LABELS = { normal: "Normal", prudent: "Prudent", alerte: "Alerte", suspendu: "Suspendu" };
-  function showAutoReserve(d) {
-    var st = $("vintoDiffStatus"); if (!st || !d || !d.reserve) return;
-    var L = d.reserve; st.textContent = "";
-    var b = document.createElement("b"); b.textContent = "Palier automatique : " + (TIER_LABELS[L.tier] || L.tier);
-    st.appendChild(b);
-    st.appendChild(document.createElement("br"));
-    st.appendChild(document.createTextNode("Réserve : " + fmtN(L.reserve) + " F (" + Math.round(Number(L.ratio || 0) * 100) + " % de " + fmtN(L.target) + " F)"));
-    st.appendChild(document.createElement("br"));
-    st.appendChild(document.createTextNode("Gain max : " + fmtN(L.maxPayout) + " F · Mise max Penalty : " + fmtN(L.maxStakePenalty) + " F · Aviator : " + fmtN(L.maxStakeAviator) + " F"));
-    st.appendChild(document.createElement("br"));
-    st.appendChild(document.createTextNode("Engagements en cours : " + fmtN(L.engaged) + " / " + fmtN(L.engagementCap) + " F" + (L.paused ? " — JEUX SUSPENDUS" : "")));
-    (d.alerts || []).slice(0, 3).forEach(function (a) {
-      st.appendChild(document.createElement("br"));
-      st.appendChild(document.createTextNode("⚠ " + (a.message || a.kind)));
-    });
+  function syncDifficultyButtons(d) {
+    if (!d) return;
+    var map = { easy: "diffBtnEasy", normal: "diffBtnNormal", hard: "diffBtnHard" };
+    document.querySelectorAll(".vinto-diff-btn").forEach(function (b) { b.classList.remove("selected"); });
+    var b = $(map[d]); if (b) b.classList.add("selected");
+    var st = $("vintoDiffStatus"); if (st) { st.textContent = ""; var bb = document.createElement("b"); bb.textContent = DIFF_LABELS[d] || d; st.appendChild(document.createTextNode("Réglage actuel : ")); st.appendChild(bb); }
   }
   function refreshAdminDifficulty(tries) {
     tries = typeof tries === "number" ? tries : 0;
@@ -5923,7 +5917,7 @@ onAuthStateChanged(auth, async (user) => {
       if (tries < 8) setTimeout(function () { refreshAdminDifficulty(tries + 1); }, 1000);
       return;
     }
-    call("admin_stats").then(function (d) { showAutoReserve(d); }).catch(function () {
+    call("admin_stats").then(function (d) { syncDifficultyButtons(d.difficulty); }).catch(function () {
       if (tries < 4) setTimeout(function () { refreshAdminDifficulty(tries + 1); }, 1500);
     });
   }
@@ -5956,7 +5950,7 @@ onAuthStateChanged(auth, async (user) => {
     summary.textContent = "Chargement…"; rows.textContent = "";
     call("admin_stats").then(function (d) {
       var st = d.stats || {};
-      showAutoReserve(d);
+      syncDifficultyButtons(d.difficulty);
       summary.textContent = "";
       [["Parties", st.games || 0], ["Gagnantes", st.wins || 0], ["Perdues", st.losses || 0],
        ["Mises", fmtN(st.stakes) + " F"], ["Gains versés", fmtN(st.payouts) + " F"], ["Résultat caisse", fmtN(st.net) + " F"]].forEach(function (p) {
