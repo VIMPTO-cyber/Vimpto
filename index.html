@@ -692,17 +692,6 @@
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="success" onclick="document.getElementById('adminSendMoneySection').scrollIntoView({behavior:'smooth'});setTimeout(()=>document.getElementById('asmSearch').focus(),400)">💰 Envoyer argent</button><button type="button" class="secondary" onclick="refreshAdminDeposits()">↻ Actualiser</button><button type="button" class="danger" id="adminLogoutBtn" onclick="adminLogout()">Se déconnecter</button></div>
         </div>
-        <!-- RÉGLAGE DE LA DIFFICULTÉ : tout en haut du tableau administrateur -->
-        <div style="background:#0d121b;border:1px solid #3b4659;border-radius:14px;padding:14px;margin:0 0 16px">
-          <b style="display:block;margin-bottom:8px">🎮 Difficulté des jeux (Aviator + Penalty)</b>
-          <p class="small" style="margin:0 0 10px;color:#aeb9cb">Réglage serveur : s'applique à tous les téléphones, pour Aviator et Penalty, dès le prochain vol / la prochaine partie.<br>Choisis un niveau : 🟢 Facile, 🟡 Normal ou 🔴 Difficile.</p>
-          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px">
-            <button type="button" class="secondary vinto-diff-btn" data-diff="easy" id="diffBtnEasy" onclick="setVintoGameDifficulty('easy',this)" style="min-height:48px">🟢 Facile</button>
-            <button type="button" class="secondary vinto-diff-btn" data-diff="normal" id="diffBtnNormal" onclick="setVintoGameDifficulty('normal',this)" style="min-height:48px">🟡 Normal</button>
-            <button type="button" class="secondary vinto-diff-btn" data-diff="hard" id="diffBtnHard" onclick="setVintoGameDifficulty('hard',this)" style="min-height:48px">🔴 Difficile</button>
-          </div>
-          <p id="vintoDiffStatus" class="small" style="margin:10px 0 0;color:#e5c17b">Réglage actuel : <b>lecture du serveur…</b></p>
-        </div>
         <div class="row">
           <div class="stat"><small>Clients</small><strong id="adminUsersCount">0</strong></div>
           <div class="stat"><small>Dépôts en attente</small><strong id="pendingDeposits">0</strong></div>
@@ -845,10 +834,10 @@
         <div class="vg-history" id="vgCrashHistory" aria-label="Dernières manches"></div>
 
         <div class="vg-card vg-crashcard">
-          <label class="vg-label" for="crashStake">Mise pour le prochain vol <em>minimum 300</em></label>
+          <label class="vg-label" for="crashStake">Mise pour le prochain vol <em>minimum 300 · maximum 5 000</em></label>
           <div class="vg-stakebox" id="vgCrashStakeBox">
             <button type="button" data-half aria-label="Diviser la mise par deux">½</button>
-            <input id="crashStake" type="number" inputmode="numeric" min="300" step="100" value="300">
+            <input id="crashStake" type="number" inputmode="numeric" min="300" max="5000" step="100" value="300">
             <button type="button" data-double aria-label="Doubler la mise">×2</button>
           </div>
           <div class="vg-launch">
@@ -952,10 +941,10 @@
         </div>
 
         <div class="vg-card vg-setup">
-          <label class="vg-label" for="vgPenStake">Mise en XOF <em>minimum 300</em></label>
+          <label class="vg-label" for="vgPenStake">Mise en XOF <em>minimum 300 · maximum 5 000</em></label>
           <div class="vg-stakebox" id="vgPenStakeBox">
             <button type="button" data-half aria-label="Diviser la mise par deux">½</button>
-            <input id="vgPenStake" type="number" inputmode="numeric" min="300" step="100" value="300">
+            <input id="vgPenStake" type="number" inputmode="numeric" min="300" max="5000" step="100" value="300">
             <button type="button" data-double aria-label="Doubler la mise">×2</button>
           </div>
           <div class="vg-chips" id="vgPenChips">
@@ -2394,13 +2383,6 @@ async function submitWithdrawal(e) {
   const phone = document.getElementById("withdrawPhone").value.trim();
   if (!phone || phone.replace(/\D/g, "").length < 8) {
     toast("Indiquez un numéro Mobile Money valide pour recevoir le retrait.");
-    return;
-  }
-  const now = new Date();
-  const dayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
-  const alreadyToday = state.withdrawals.some(x => matchesUser(x, current) && Number(x.created || 0) >= dayStart);
-  if (alreadyToday) {
-    toast("Limite atteinte : un seul retrait peut être demandé par jour.");
     return;
   }
   const gamesLoaded = await (window.ensureGameWallet ? window.ensureGameWallet(9000) : Promise.resolve(true));
@@ -4787,7 +4769,7 @@ onAuthStateChanged(auth, async (user) => {
     });
   }
 
-  var W = { capital: 0, gameGains: 0, totalStaked: 0, maxPayout: 500000, pen: null, at: 0 };
+  var W = { capital: 0, gameGains: 0, totalStaked: 0, maxPayout: 15000, maxStake: 5000, pen: null, at: 0 };
   var NET = { online: null };
   var BARS = [];
 
@@ -4869,6 +4851,7 @@ onAuthStateChanged(auth, async (user) => {
     W.totalStaked = Number(w.totalStaked || 0);
     W.at = Date.now();
     if (w.maxPayout) W.maxPayout = Number(w.maxPayout);
+    if (w.maxStake) W.maxStake = Number(w.maxStake);
     if (w.penaltyLadder && w.penaltyLadder.length === 5) { W.pen = w.penaltyLadder.map(Number); if ($("pnLadder") && $("pnLadder").children.length) penRender(); }
     window.__vintoGameWallet = { capital: W.capital, gameGains: W.gameGains, totalStaked: W.totalStaked };
     renderBars(old);
@@ -5192,6 +5175,7 @@ onAuthStateChanged(auth, async (user) => {
     if (P.starting || (P.s && !P.s.over)) return;
     var stake = penStake();
     if (!isFinite(stake) || stake < 300) { toast("Penalty : mise minimale de 300 XOF."); return; }
+    if (stake > (W.maxStake || 5000)) { toast("Penalty : mise maximale de " + fmtN(W.maxStake || 5000) + " XOF."); return; }
     P.starting = true; penRender(); penReset();
     call("penalty_start", { stake: stake }).then(function (g) {
       setNet(true); applyWallet(g.wallet);
@@ -5825,6 +5809,7 @@ onAuthStateChanged(auth, async (user) => {
     if (C.starting || !r || r.phase !== "waiting" || myBetNow()) return;
     var stake = crashStakeValue();
     if (!isFinite(stake) || stake < 300) { toast("Aviator : mise minimale de 300 XOF."); return; }
+    if (stake > (W.maxStake || 5000)) { toast("Aviator : mise maximale de " + fmtN(W.maxStake || 5000) + " XOF."); return; }
     C.starting = true; C.sig = ""; renderControls();
     call("crash_start", { stake: stake }).then(function (g) {
       C.starting = false; setNet(true); applyWallet(g.wallet);
@@ -5933,11 +5918,6 @@ onAuthStateChanged(auth, async (user) => {
       wasHidden = h;
     }).observe(panel, { attributes: true, attributeFilter: ["class"] });
   })();
-  window.setVintoGameDifficulty = function (diff, btn) {
-    call("admin_set_difficulty", { value: diff }).then(function (r) {
-      syncDifficultyButtons(r.difficulty); toast("Difficulté des jeux : " + (DIFF_LABELS[r.difficulty] || r.difficulty) + " — pour tous les joueurs");
-    }).catch(function (e) { toast(e.message); });
-  };
   function userName(uid) {
     try {
       var list = (typeof state !== "undefined" && state && state.users) || [];
@@ -5984,7 +5964,7 @@ onAuthStateChanged(auth, async (user) => {
     var inp = $(inputId);
     var box = $(boxId);
     box.querySelector("[data-half]").addEventListener("click", function () { inp.value = String(Math.max(min, Math.floor(Number(inp.value) / 2 / 100) * 100 || min)); });
-    box.querySelector("[data-double]").addEventListener("click", function () { inp.value = String(Math.max(min, Math.floor(Number(inp.value) * 2))); });
+    box.querySelector("[data-double]").addEventListener("click", function () { inp.value = String(Math.min(W.maxStake || 5000, Math.max(min, Math.floor(Number(inp.value) * 2)))); });
     $(chipsId).querySelectorAll("button").forEach(function (b) { b.addEventListener("click", function () { inp.value = b.getAttribute("data-v"); }); });
   }
   function init() {
